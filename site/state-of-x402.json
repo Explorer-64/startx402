@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generated": "2026-12-29T16:27:31+00:00",
+  "generated": "2026-12-29T19:38:44+00:00",
   "site": "https://startx402.com",
   "license": "CC-BY-4.0",
   "attribution": "x402 Demand Monitor (https://startx402.com)",
@@ -199,13 +199,17 @@
   "open_data_files": {
     "state_summary": "https://startx402.com/state-of-x402.json",
     "llms_txt": "https://startx402.com/llms.txt",
+    "blueprint_txt": "https://startx402.com/.well-known/blueprint.txt",
+    "builder_playbook": "https://startx402.com/start.html",
     "current_7d": "https://startx402.com/current.json",
     "daily_series": "https://startx402.com/daily.json",
     "bazaar_categories": "https://startx402.com/categories.json",
-    "weekly_history": "https://startx402.com/history.json"
+    "weekly_history": "https://startx402.com/history.json",
+    "github_repo": "https://github.com/Explorer-64/startx402"
   },
   "operated_by": {
-    "note": "Maintained by the team behind StackBooks, StackBill, Dicta-Notes, and Imagcon.",
+    "note": "Independent open-data monitor maintained by Abe (StackBooks, StackBill, Dicta-Notes, Imagcon \u2014 14 live x402 endpoints). Not affiliated with or endorsed by the x402 Foundation, the Linux Foundation, or Coinbase.",
+    "corrections": "https://github.com/Explorer-64/startx402/issues",
     "links": {
       "StackBooks (MCP + business suite)": "https://stackbooks.app",
       "StackBill (x402 invoicing & document APIs)": "https://stackbill.app",

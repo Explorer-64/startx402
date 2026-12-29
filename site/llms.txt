@@ -1,17 +1,21 @@
-# startx402.com — Live On-Chain State of the x402 Economy
+# startx402.com — Daily On-Chain State of the x402 Economy
 
 > Independent, daily on-chain measurement of x402 micropayments on Base (USDC).
 > Updated automatically every day. Free to cite and reuse under CC-BY 4.0 (https://startx402.com).
+> Not affiliated with or endorsed by the x402 Foundation, the Linux Foundation, or Coinbase.
 
-## Live Snapshot (as of 2026-12-28, 249 consecutive days measured since 2026-04-24)
+## Daily Snapshot (through 2026-12-28, 249 consecutive days measured since 2026-04-24)
 
-- **Last 14 days (filtered x402):** $29,273 total ($2,091/day) across 329,295 transactions, 2,048 distinct payers, and 365 active seller wallets.
-- **Last 30 days (filtered x402):** $61,134 total ($2,038/day) across 3,405 distinct payers.
-- **Raw wallet inflow vs. real x402 (14d):** $291,664 arrived at tracked seller wallets, of which **10.0%** was gasless EIP-3009 x402 settlement. Unfiltered wallet inflow heavily overstates x402 demand.
-- **Concentration:** The single largest seller accounts for **57.7%** of measured x402 revenue. Excluding the #1 seller, the rest of the tracked 695-wallet economy averaged **$885/day** over the last 14 days.
+- **Last 7 days (verified x402, ex-#1 wallet):** $6,232 total ($890/day, 42.1% of gross x402) — the #1 wallet by raw x402 volume accounts for 57.9% and is flagged under automated linked-funding heuristics (excluded != fraudulent).
+- **Last 7 days (gross verified x402):** $14,801 total ($2,114/day) across 162,396 paid calls, 1,421 distinct payers, and 318 active seller wallets.
+- **Last 14 days (gross verified x402):** $29,273 total ($2,091/day; ex-#1 wallet: $885/day) across 329,295 transactions, 2,048 distinct payers, and 365 active seller wallets.
+- **Last 30 days (gross verified x402):** $61,134 total ($2,038/day) across 3,405 distinct payers.
+- **Raw wallet inflow vs. verified x402 (14d):** $291,664 arrived at tracked seller wallets, of which **10.0%** was gasless EIP-3009 x402 settlement. Unfiltered wallet inflow heavily overstates x402 demand.
 - **Bazaar catalogue (2026-12-29):** 60,138 active Base listings.
 
-## Top Sellers by Filtered x402 Revenue (Last 14 Days)
+## Top Wallets by Gross Filtered x402 Volume (Last 14 Days)
+
+Note: Some high-volume wallets below are flagged under automated independent-payer heuristics (e.g. linked-funding or self-paid; excluded != fraudulent). See https://startx402.com/ and https://startx402.com/history.json for per-wallet independent attribution.
 
 - Realtime speech-to-text sessions (dTelecom): $16,890 x402 (7,746 txs, 26 payers; raw inflow $16,890)
 - Gateway health probe for x402 settlement checks: $3,529 x402 (73,024 txs, 452 payers; raw inflow $4,418)
@@ -24,18 +28,22 @@
 ## Methodology & Caveats
 
 - Every day we scan Base USDC `Transfer` logs to 695 tracked x402 `payTo` wallets and intersect them with EIP-3009 `AuthorizationUsed` events (gasless facilitator settlement), separating seller self-relayed checkouts (e.g. Bitrefill) back out of x402.
-- One high-volume web-search wallet is excluded from daily sweeps because its RPC log volume defeats full queries; totals are a floor with that named exclusion.
-- Bazaar's `calls30d x price` is a lower-bound floor that omits unlisted sellers (including the #1 seller by volume).
+- Excluded != fraudulent: automated heuristics discount linked-funding, self-paid, and infrastructure transfers to estimate independent buyer demand and never assert wrongdoing.
+- One high-volume web-search wallet is excluded from daily sweeps because its RPC log volume defeats full queries; Solana listings and failed paid attempts that never settle on-chain are unmeasured. Treat all totals as a conservative Base floor.
+- Bazaar's `calls30d x price` is a lower-bound floor that omits unlisted sellers (including the #1 wallet by volume).
 
-## Open Data Endpoints (Free, CC-BY 4.0)
+## Open Data & Protocol Files (Free, CC-BY 4.0)
 
-- Live summary JSON: https://startx402.com/state-of-x402.json
+- Daily summary JSON: https://startx402.com/state-of-x402.json
+- Blueprint Protocol contract: https://startx402.com/.well-known/blueprint.txt
 - Current 7-day window: https://startx402.com/current.json
 - Full daily series (249 days): https://startx402.com/daily.json
 - Bazaar per-listing categories: https://startx402.com/categories.json
-- Weekly history: https://startx402.com/history.json
-- Interactive dashboard: https://startx402.com/
+- Weekly history & independent attribution: https://startx402.com/history.json
+- Daily Demand Monitor: https://startx402.com/
+- Builder Playbook (4 silent launch traps): https://startx402.com/start.html
+- Open-source repository & corrections: https://github.com/Explorer-64/startx402
 
-## Operated By
+## Operated By & Disclaimers
 
-Built and maintained by the team behind [StackBooks](https://stackbooks.app) (MCP & small-business accounting suite), [StackBill](https://stackbill.app) (live x402 invoicing & document-parsing APIs), [Dicta-Notes](https://dicta-notes.com), and [Imagcon](https://imagcon.app).
+Maintained by Abe — operator of [StackBooks](https://stackbooks.app) (MCP & small-business accounting suite), [StackBill](https://stackbill.app) (live x402 invoicing & document-parsing APIs), [Dicta-Notes](https://dicta-notes.com), and [Imagcon](https://imagcon.app) (14 live x402 endpoints in production). Independent project — not affiliated with or endorsed by the x402 Foundation, the Linux Foundation, or Coinbase. Report corrections via https://github.com/Explorer-64/startx402/issues.
