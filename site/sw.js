@@ -1,4 +1,4 @@
-const CACHE = 'startx402-v1';
+const CACHE = 'startx402-v2';
 const SHELL = [
   '/',
   '/start.html',

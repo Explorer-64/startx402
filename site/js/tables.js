@@ -17,21 +17,16 @@ function indepFlag(r) {
 }
 
 function walletTable(host, scan) {
-  // Ranked by x402 where it is available. Ranking by inflow put a wallet at the top that
-  // took $123,616 in a week with $53 of it paid through an x402 route.
+  // Ranked by x402 where available, with unflagged (>=67% independent) wallets first
+  // so wallets excluded under automated heuristics are never crowned #1 earner.
   const hasX = scan.top_wallets.some(r => r.x402_usdc);
-  const rows = (hasX ? [...scan.top_wallets].sort((a, b) => (b.x402_usdc || 0) - (a.x402_usdc || 0))
-                     : scan.top_wallets).slice(0, 25);
-  host.innerHTML = `<thead><tr>
-      <th>Wallet</th><th>Category</th>
-      ${hasX ? '<th title="Transfers settled by a gasless EIP-3009 authorization — actually paid through an x402 route.">x402 / 7d</th>' : ''}
-      <th title="Every USDC transfer arriving at this address, x402 or not.">Inflow / 7d</th>
-      <th title="Of that USDC, the part sent by wallets independent of the seller. Hover a value for what was excluded and why.">Independent</th>
-      <th>Txs</th>
-      <th title="Settled USDC divided by transfers. Hover a value to compare it against the price the seller advertises.">Avg / tx</th>
-      <th title="Distinct paying wallets, excluding catalogue-wide probers and infrastructure contracts. Hover a value for the raw count.">Payers</th>
-      <th>Endpoints</th>
-    </tr></thead><tbody>${rows.map(r => `
+  const byVol = (a, b) => hasX ? (b.x402_usdc || 0) - (a.x402_usdc || 0) : b.usdc - a.usdc;
+  const all = [...scan.top_wallets].sort(byVol).slice(0, 25);
+  const isFlagged = r => r.independent_share != null && r.independent_share < 0.67;
+  const unflagged = all.filter(r => !isFlagged(r));
+  const flagged = all.filter(isFlagged);
+  const cols = hasX ? 9 : 8;
+  const rowHtml = r => `
       <tr>
         <td title="${r.wallet}">${r.wallet.slice(0, 10)}…<div class="desc">${(r.label || '').replace(/</g, '&lt;')}</div></td>
         <td>${r.category}</td>
@@ -42,7 +37,20 @@ function walletTable(host, scan) {
         <td class="num" title="${avgTitle(r)}">${cents(r.avg_tx)}</td>
         <td class="num" title="${payerTitle(r)}">${payerText(r)}${r.paid_by_infra ? ' &#9888;' : ''}</td>
         <td class="num">${num(r.endpoints)}</td>
-      </tr>`).join('')}</tbody>`;
+      </tr>`;
+  const divider = flagged.length
+    ? `<tr><td colspan="${cols}" style="background:var(--plane);color:var(--muted);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;padding:9px 10px">Flagged under automated heuristics (&lt;67% independent · excluded ≠ fraudulent)</td></tr>`
+    : '';
+  host.innerHTML = `<thead><tr>
+      <th>Wallet</th><th>Category</th>
+      ${hasX ? '<th title="Transfers settled by a gasless EIP-3009 authorization — actually paid through an x402 route.">x402 / 7d</th>' : ''}
+      <th title="Every USDC transfer arriving at this address, x402 or not.">Inflow / 7d</th>
+      <th title="Of that USDC, the part sent by wallets independent of the seller. Hover a value for what was excluded and why.">Independent</th>
+      <th>Txs</th>
+      <th title="Settled USDC divided by transfers. Hover a value to compare it against the price the seller advertises.">Avg / tx</th>
+      <th title="Distinct paying wallets, excluding catalogue-wide probers and infrastructure contracts. Hover a value for the raw count.">Payers</th>
+      <th>Endpoints</th>
+    </tr></thead><tbody>${unflagged.map(rowHtml).join('')}${divider}${flagged.map(rowHtml).join('')}</tbody>`;
 }
 
 function catTable(host, scan) {

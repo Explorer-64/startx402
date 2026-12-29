@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Independent daily on-chain measurement of x402 USDC micropayments on Base — tracking real agent-to-API demand, top earning endpoints, and open categories. Free open data (CC-BY 4.0).">
 <link rel="canonical" href="https://startx402.com/">
-<meta property="og:title" content="State of x402 — Live On-Chain Demand Monitor">
-<meta property="og:description" content="Daily EIP-3009 on-chain measurement of the x402 economy on Base. Real agent-to-API payments are live — see what is selling and where the market is still wide open.">
+<meta property="og:title" content="State of x402 — Daily On-Chain Demand Monitor">
+<meta property="og:description" content="Daily EIP-3009 on-chain measurement of the x402 economy on Base. Separating verified x402 settlements from raw wallet inflow and linked-funding loops.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://startx402.com/">
-<title>State of x402 — Live On-Chain Demand Monitor | startx402.com</title>
+<title>State of x402 — Daily On-Chain Demand Monitor | startx402.com</title>
 <link rel="icon" href="/favicon.ico" sizes="48x48" />
 <link rel="manifest" href="/manifest.json" />
 <meta name="theme-color" content="#2a78d6" />
@@ -33,7 +33,7 @@
       <a href="/start.html" class="nav-cta">Start Building</a>
       <a href="#trends">Trends</a>
       <a href="#categories">Categories</a>
-      <a href="#earners">Top Earners</a>
+      <a href="#earners">Top Wallets</a>
       <a href="#methodology" id="methodlink">Methodology</a>
       <a href="#open-data">Open Data</a>
       <a href="https://github.com/Explorer-64/startx402" target="_blank" rel="noopener">GitHub ↗</a>
@@ -46,7 +46,7 @@
 
   <div class="hero">
     <div class="hero-top">
-      <span class="live-pill" id="livepill"><span class="pulse" aria-hidden="true"></span>Base USDC · Live On-Chain</span>
+      <span class="live-pill" id="livepill"><span class="pulse" aria-hidden="true"></span>Base USDC · Daily On-Chain Scan</span>
       <span class="hero-meta" id="sub">Loading on-chain metrics…</span>
     </div>
     <h1>Agents are paying for APIs. Most of the volume isn't independent demand yet — here's what we can verify.</h1>
@@ -57,7 +57,7 @@
     </p>
     <div class="hero-actions">
       <a class="btn-primary" href="/start.html">Start Building on x402 →</a>
-      <a class="btn-secondary" href="#trends">Explore Live Data ↓</a>
+      <a class="btn-secondary" href="#trends">Explore Daily Data ↓</a>
     </div>
     <div class="hero-foot">
       <span class="floor-note">Maintained by <strong>Abe</strong> (StackBooks / StackBill / Dicta-Notes / Imagcon) — we run 14 live x402 endpoints ourselves, so we have skin in the game and publish every exclusion.</span>
@@ -124,8 +124,8 @@
   <section id="earners">
     <div class="sec-head">
       <div>
-        <div class="sec-title-row"><h2>Top earning wallets</h2><span class="money-badge badge-x402">Ranked by Verified x402</span></div>
-        <p class="hint">Latest scan, ranked by verified EIP-3009 x402 USDC. Read the <strong>Independent</strong> column alongside x402 — red rows with inline flags indicate automated exclusions (linked-funding, self-paid, or infrastructure; excluded ≠ fraudulent). ⟳ marks a wallet that paid itself.</p>
+        <div class="sec-title-row"><h2>Top wallets by x402 volume</h2><span class="money-badge badge-x402">Unflagged First · Verified x402</span></div>
+        <p class="hint">Latest daily scan. Unflagged wallets (≥67% independent under automated heuristics) are listed first; flagged wallets appear below the divider so excluded volume is never crowned #1 (excluded ≠ fraudulent). ⟳ marks a wallet that paid itself.</p>
       </div>
     </div>
     <div class="scroll"><table id="wallets"></table></div>

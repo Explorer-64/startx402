@@ -59,18 +59,22 @@ function render() {
 
     const livePill = document.getElementById('livepill');
     if (livePill) {
-      livePill.innerHTML = `<span class="pulse" aria-hidden="true"></span>Base USDC · Updated ${esc(c.window.end)}`;
+      livePill.innerHTML = `<span class="pulse" aria-hidden="true"></span>Base USDC · Daily Scan to ${esc(c.window.end)}`;
     }
     document.getElementById('sub').textContent =
       `Rolling ${c.window.days}-day window ending ${c.window.end} · ` +
       `${scans.length} weekly scan${scans.length === 1 ? '' : 's'} to ${latest.date}`;
 
     const hasX = ct.x402_usdc != null;
-    const dailyRate = hasX && c.window.days ? compact(ct.x402_usdc / c.window.days) + '/day' : '';
-    const vol30 = s30 && s30.x402_usdc ? ` · ${compact(s30.x402_usdc)} / 30d` : '';
-    const calls30 = s30 && s30.x402_txs ? `${num(s30.x402_txs)} calls / 30d` : `gasless EIP-3009 calls`;
+    const topX = cw.x402_usdc != null ? cw.x402_usdc : 0;
+    const exTopX = hasX ? Math.max(0, ct.x402_usdc - topX) : null;
+    const exTopDaily = exTopX != null && c.window.days ? compact(exTopX / c.window.days) + '/day' : '';
+    const exTopShare = hasX && ct.x402_usdc > 0 ? pct(exTopX / ct.x402_usdc) : '';
+    const grossDaily = hasX && c.window.days ? compact(ct.x402_usdc / c.window.days) + '/day' : '';
     const payers7 = s7 && s7.distinct_payers ? num(s7.distinct_payers) : '—';
-    const payers30 = s30 && s30.distinct_payers ? `${num(s30.distinct_payers)} unique wallets / 30d` : 'verified on-chain payers';
+    const payersSub = hasX
+      ? `${num(ct.x402_txs)} paid calls${s30 && s30.distinct_payers ? ' · ' + num(s30.distinct_payers) + ' / 30d' : ''}`
+      : 'verified on-chain payers';
     const sellersSub = cat && cat.total_listings
       ? `of ${num(ct.wallets)} tracked · ${Math.round(cat.total_listings / 1000)}k+ Bazaar listings`
       : `of ${num(ct.wallets)} tracked on Bazaar`;
@@ -85,22 +89,22 @@ function render() {
     }
 
     document.getElementById('tiles').innerHTML = `
-      <div class="tile tile-hero" title="Transfers settled by a gasless EIP-3009 authorization — the mechanism x402 pays through. Raw wallet inflow (including non-x402 transfers) was ${compact(ct.usdc)}.">
-        <div class="k">Verified x402 · ${c.window.days}d</div>
-        <div class="v">${hasX ? compact(ct.x402_usdc) : '—'}</div>
-        <div class="n">${hasX ? dailyRate + vol30 : 'not yet measured for this window'}</div>
+      <div class="tile tile-hero" title="Verified EIP-3009 x402 settlements excluding the #1 wallet (${esc(cw.label || '')}, which shows $0 independent under automated linked-funding heuristics; excluded ≠ fraudulent).">
+        <div class="k">Verified x402 (Ex-#1) · ${c.window.days}d</div>
+        <div class="v">${exTopX != null ? compact(exTopX) : '—'}</div>
+        <div class="n">${exTopX != null ? exTopDaily + ' · ' + exTopShare + ' of ' + compact(ct.x402_usdc) + ' gross' : 'not yet measured'}</div>
       </div>
-      <div class="tile" title="Gasless EIP-3009 x402 settlements completed in this ${c.window.days}-day window.">
-        <div class="k">Paid Calls · ${c.window.days}d</div>
-        <div class="v">${hasX ? num(ct.x402_txs) : num(ct.txs)}</div>
-        <div class="n">${calls30}</div>
+      <div class="tile" title="All gasless EIP-3009 x402 settlements to tracked wallets in this ${c.window.days}-day window. Raw wallet inflow (including non-x402 transfers) was ${compact(ct.usdc)}.">
+        <div class="k">Gross x402 Settled · ${c.window.days}d</div>
+        <div class="v">${hasX ? compact(ct.x402_usdc) : '—'}</div>
+        <div class="n">${hasX ? grossDaily + ' · #1 wallet is ' + pct(cw.share) + ' (excluded)' : 'not yet measured'}</div>
       </div>
       <div class="tile" title="Distinct wallets that signed EIP-3009 x402 payments in this window.">
         <div class="k">Distinct Payers · ${c.window.days}d</div>
         <div class="v">${payers7}</div>
-        <div class="n">${payers30}</div>
+        <div class="n">${payersSub}</div>
       </div>
-      <div class="tile" title="Listed Bazaar payTo wallets with activity in this window. Note: the #1 wallet by raw x402 volume (${esc(cw.label || '')}) currently shows $0 independent under our automated linked-funding filter (excluded ≠ fraudulent).">
+      <div class="tile" title="Listed Bazaar payTo wallets with activity in this window.">
         <div class="k">Active Sellers · ${c.window.days}d</div>
         <div class="v">${num(ct.active)}</div>
         <div class="n">${sellersSub}</div>
