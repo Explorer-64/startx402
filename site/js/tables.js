@@ -8,6 +8,14 @@ function smallMultiples(host, scans) {
 }
 
 /* ---------- tables ---------- */
+const FLAG_LABEL = { circular: 'seller-funded', self: 'self-paid', infra: 'infra', prober: 'prober' };
+function indepFlag(r) {
+  if (r.independent_share == null || r.independent_share >= 0.67 || !r.nonindep) return '';
+  const top = Object.entries(r.nonindep).sort((a, b) => b[1] - a[1])[0];
+  if (!top) return '';
+  return `<span class="flag-pill">${FLAG_LABEL[top[0]] || top[0]}</span>`;
+}
+
 function walletTable(host, scan) {
   // Ranked by x402 where it is available. Ranking by inflow put a wallet at the top that
   // took $123,616 in a week with $53 of it paid through an x402 route.
@@ -29,7 +37,7 @@ function walletTable(host, scan) {
         <td>${r.category}</td>
         ${hasX ? `<td class="num" title="${r.usdc > 0 ? Math.round((r.x402_usdc || 0) / r.usdc * 100) : 0}% of this wallet's inflow was paid through an x402 route">${money(r.x402_usdc || 0)}</td>` : ''}
         <td class="num" style="${hasX ? 'opacity:.7' : ''}">${money(r.usdc)}${r.estimated ? ' *' : ''}</td>
-        <td class="num${indepCls(r)}" title="${indepTitle(r)}">${indepText(r)}${r.self_paid ? ' ⟳' : ''}</td>
+        <td class="num${indepCls(r)}" title="${indepTitle(r)}">${indepText(r)}${r.self_paid ? ' ⟳' : ''}${indepFlag(r)}</td>
         <td class="num">${num(r.txs)}</td>
         <td class="num" title="${avgTitle(r)}">${cents(r.avg_tx)}</td>
         <td class="num" title="${payerTitle(r)}">${payerText(r)}${r.paid_by_infra ? ' &#9888;' : ''}</td>

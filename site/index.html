@@ -49,18 +49,18 @@
       <span class="live-pill" id="livepill"><span class="pulse" aria-hidden="true"></span>Base USDC · Live On-Chain</span>
       <span class="hero-meta" id="sub">Loading on-chain metrics…</span>
     </div>
-    <h1>Real agent-to-API payments are live — and the field is still wide open.</h1>
+    <h1>Agents are paying for APIs. Most of the volume isn't real yet — here's the part that is.</h1>
     <p class="hero-lead">
-      Measured directly from gasless EIP-3009 USDC settlements on Base. Autonomous buyers are
-      already paying per call for live APIs every day, while most categories still have active
-      demand and room for early movers to establish themselves.
+      Daily on-chain measurement of gasless EIP-3009 USDC settlements on Base. We separate
+      verified x402 calls from unrelated wallet inflow and flag seller-funded loops — so builders
+      can see real paying wallets and spot the categories where strong APIs haven't shown up yet.
     </p>
     <div class="hero-actions">
       <a class="btn-primary" href="/start.html">Start Building on x402 →</a>
       <a class="btn-secondary" href="#trends">Explore Live Data ↓</a>
     </div>
     <div class="hero-foot">
-      <span class="floor-note">Figures count verified settled USDC only — actual buyer demand is a floor, not a ceiling.</span>
+      <span class="floor-note">Maintained by <strong>Abe</strong> (StackBooks / StackBill / Dicta-Notes / Imagcon) — we run 14 live x402 endpoints ourselves, so we have skin in the game and publish every exclusion.</span>
       <span style="display:inline-flex;gap:14px;flex-wrap:wrap">
         <a class="hero-link" href="#methodology" id="methodlink2">How we measure →</a>
         <a class="hero-link" href="https://github.com/Explorer-64/startx402" target="_blank" rel="noopener">Open source on GitHub ↗</a>
@@ -72,26 +72,26 @@
 
   <div class="signals" id="signals">
     <div class="sig">
-      <div class="sig-tag">01 · Proven Demand</div>
-      <div class="sig-title">Real APIs are already clearing revenue</div>
-      <p>Top live endpoints — speech-to-text, research enrichment, AI inference, and search — are pulling in automated USDC settlements every day with zero gas friction for buyers.</p>
+      <div class="sig-tag">01 · Real Strangers Paying</div>
+      <div class="sig-title" id="sig-payers-title">Distinct paying wallets are active on-chain</div>
+      <p>Independent buyers are already sending gasless USDC every day — and because failed paid attempts never settle on-chain, verified settled volume is a conservative floor, not a ceiling.</p>
     </div>
     <div class="sig">
-      <div class="sig-tag">02 · Early-Mover Window</div>
-      <div class="sig-title" id="sig-open-title">One category still carries most of the volume</div>
-      <p>High concentration means the market is early, not crowded. Outside the breakout leaders, paying wallets are active across hundreds of endpoints with little polished competition.</p>
+      <div class="sig-tag">02 · Weak Leaders = Open Field</div>
+      <div class="sig-title" id="sig-open-title">Top wallets are mostly seller-funded or probes</div>
+      <p>The #1 wallet's independent revenue is $0 (seller-funded payers) and #2 is a health probe. Read honestly, that doesn't say "no demand" — it says strong, polished APIs haven't claimed these niches yet.</p>
     </div>
     <div class="sig">
-      <div class="sig-tag">03 · Clean Signal</div>
-      <div class="sig-title">Filtered strictly to x402 settlements</div>
-      <p>We strip out unrelated wallet transfers so builders see true x402 volume, not noise — and because failed paid requests never settle on-chain, settled volume is a conservative floor.</p>
+      <div class="sig-tag">03 · Three Numbers, Never Mixed</div>
+      <div class="sig-title">Verified x402 vs. raw inflow vs. independent</div>
+      <p>Raw wallet inflow includes unrelated transfers and swaps. Every section below is badged so nobody confuses upper-bound inflow with verified EIP-3009 x402 settlement or independent buyer demand.</p>
     </div>
   </div>
 
   <section id="trends">
     <div class="sec-head">
       <div>
-        <h2>Market trend</h2>
+        <div class="sec-title-row"><h2>Market trend</h2><span class="money-badge badge-inflow">Raw Inflow · Upper Bound</span></div>
         <p class="hint" id="headhint"></p>
       </div>
     </div>
@@ -102,7 +102,7 @@
   <section id="categories">
     <div class="sec-head">
       <div>
-        <h2>Category trends</h2>
+        <div class="sec-title-row"><h2>Category trends</h2><span class="money-badge badge-x402">Split: Verified x402 vs. Inflow</span></div>
         <p class="hint" id="multhint">One panel per category, sorted by all-time inflow. Click any category to drill into daily x402 activity and top wallets.
           <span class="legend" style="display:inline-flex;gap:14px;margin-left:6px;vertical-align:middle">
             <span><i class="sw" style="background:var(--s8);opacity:.55"></i>other wallet inflow</span>
@@ -124,8 +124,8 @@
   <section id="earners">
     <div class="sec-head">
       <div>
-        <h2>Top earning wallets</h2>
-        <p class="hint">Latest scan, ranked by verified x402 USDC. Hover any independent figure, average transfer, or payer count for breakdown details. ⟳ marks a wallet that has also paid itself.</p>
+        <div class="sec-title-row"><h2>Top earning wallets</h2><span class="money-badge badge-x402">Ranked by Verified x402</span></div>
+        <p class="hint">Latest scan, ranked by verified EIP-3009 x402 USDC. Read the <strong>Independent</strong> column alongside x402 — red rows with inline flags indicate seller-funded, self-paid, or infrastructure volume. ⟳ marks a wallet that paid itself.</p>
       </div>
     </div>
     <div class="scroll"><table id="wallets"></table></div>
@@ -134,7 +134,7 @@
   <section>
     <div class="sec-head">
       <div>
-        <h2>Inflow by category — upper bound</h2>
+        <div class="sec-title-row"><h2>Inflow by category — upper bound</h2><span class="money-badge badge-inflow">Raw Inflow · Not x402-Only</span></div>
         <p class="hint" id="snaphint"></p>
       </div>
     </div>
@@ -144,8 +144,8 @@
   <section>
     <div class="sec-head">
       <div>
-        <h2>All categories</h2>
-        <p class="hint">Latest scan. A bolded 1-wallet share is 90%+ — a single breakout provider leading that category. Hover it to see who.</p>
+        <div class="sec-title-row"><h2>All categories</h2><span class="money-badge badge-inflow">Raw Inflow · Upper Bound</span></div>
+        <p class="hint">Latest scan. A bolded 1-wallet share is 90%+ — a single wallet dominates that category. Compare USDC against Independent before treating a category total as demand.</p>
       </div>
     </div>
     <div class="scroll"><table id="cattable"></table></div>
@@ -256,6 +256,10 @@
       <a class="data-item" href="/llms.txt">
         <span class="data-name">llms.txt</span>
         <span class="data-desc">Plain-text live briefing formatted for AI assistants and crawlers</span>
+      </a>
+      <a class="data-item" href="/.well-known/blueprint.txt">
+        <span class="data-name">.well-known/blueprint.txt</span>
+        <span class="data-desc">Blueprint Protocol manifest describing endpoints, schemas, and update cadence</span>
       </a>
       <a class="data-item" href="/current.json">
         <span class="data-name">current.json</span>

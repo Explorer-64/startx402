@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://startx402.com/sitemap.xml
+Blueprint: https://startx402.com/.well-known/blueprint.txt

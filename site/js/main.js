@@ -68,40 +68,43 @@ function render() {
     const hasX = ct.x402_usdc != null;
     const dailyRate = hasX && c.window.days ? compact(ct.x402_usdc / c.window.days) + '/day' : '';
     const vol30 = s30 && s30.x402_usdc ? ` · ${compact(s30.x402_usdc)} / 30d` : '';
-    const payerLine = s7 && s7.distinct_payers
-      ? `${num(s7.distinct_payers)} distinct paying wallets`
-      : (s30 && s30.x402_txs ? `${num(s30.x402_txs)} calls over 30d` : `gasless EIP-3009 calls`);
+    const calls30 = s30 && s30.x402_txs ? `${num(s30.x402_txs)} calls / 30d` : `gasless EIP-3009 calls`;
+    const payers7 = s7 && s7.distinct_payers ? num(s7.distinct_payers) : '—';
+    const payers30 = s30 && s30.distinct_payers ? `${num(s30.distinct_payers)} unique wallets / 30d` : 'verified on-chain payers';
     const sellersSub = cat && cat.total_listings
       ? `of ${num(ct.wallets)} tracked · ${Math.round(cat.total_listings / 1000)}k+ Bazaar listings`
       : `of ${num(ct.wallets)} tracked on Bazaar`;
-    const topLabel = cw.label || 'Top x402 endpoint';
-    const topVal = cw.x402_usdc != null ? cw.x402_usdc : cw.usdc;
+
+    const payersTitle = document.getElementById('sig-payers-title');
+    if (payersTitle && s7 && s7.distinct_payers) {
+      payersTitle.textContent = `${num(s7.distinct_payers)} distinct paying wallets this week`;
+    }
     const openTitle = document.getElementById('sig-open-title');
     if (openTitle && cw.share != null) {
-      openTitle.textContent = `One leader holds ${pct(cw.share)} — leaving wide-open niches`;
+      openTitle.textContent = `Top wallet (${pct(cw.share)}) is seller-funded · #2 is a probe`;
     }
 
     document.getElementById('tiles').innerHTML = `
-      <div class="tile tile-hero" title="Transfers settled by a gasless EIP-3009 authorization — the mechanism x402 pays through. Total raw inflow to these wallets (including non-x402 transfers) was ${compact(ct.usdc)}.">
-        <div class="k">Verified x402 Volume · ${c.window.days}d</div>
+      <div class="tile tile-hero" title="Transfers settled by a gasless EIP-3009 authorization — the mechanism x402 pays through. Raw wallet inflow (including non-x402 transfers) was ${compact(ct.usdc)}.">
+        <div class="k">Verified x402 · ${c.window.days}d</div>
         <div class="v">${hasX ? compact(ct.x402_usdc) : '—'}</div>
         <div class="n">${hasX ? dailyRate + vol30 : 'not yet measured for this window'}</div>
       </div>
       <div class="tile" title="Gasless EIP-3009 x402 settlements completed in this ${c.window.days}-day window.">
         <div class="k">Paid Calls · ${c.window.days}d</div>
         <div class="v">${hasX ? num(ct.x402_txs) : num(ct.txs)}</div>
-        <div class="n">${payerLine}</div>
+        <div class="n">${calls30}</div>
       </div>
-      <div class="tile" title="Listed Bazaar payTo wallets that received verified on-chain activity in this window.">
+      <div class="tile" title="Distinct wallets that signed EIP-3009 x402 payments in this window.">
+        <div class="k">Distinct Payers · ${c.window.days}d</div>
+        <div class="v">${payers7}</div>
+        <div class="n">${payers30}</div>
+      </div>
+      <div class="tile" title="Listed Bazaar payTo wallets with activity in this window. Note: the #1 wallet by raw x402 volume (${esc(cw.label || '')}) currently shows $0 independent revenue (seller-funded payers).">
         <div class="k">Active Sellers · ${c.window.days}d</div>
         <div class="v">${num(ct.active)}</div>
         <div class="n">${sellersSub}</div>
-      </div>
-      <div class="tile" title="${esc(topLabel)} — ${pct(cw.share)} of measured x402 revenue in this window.">
-        <div class="k">Top Earner · ${c.window.days}d</div>
-        <div class="v">${compact(topVal)}</div>
-        <div class="n">${num(cw.payers)} payers · ${esc(topLabel)}</div>
-        <span class="tile-badge">${pct(cw.share)} share · room to compete</span>
+        <span class="tile-badge">Weak leaders · open field</span>
       </div>`;
   } else {
     document.getElementById('sub').textContent =

@@ -1,0 +1,37 @@
+# BLUEPRINT: startx402 — Live x402 Demand Monitor & Builder Playbook
+# Version: 1.0.0
+# URL: https://startx402.com
+# Updated: 2026-12-29
+# Operator: Abe (StackBooks / StackBill / Dicta-Notes / Imagcon — 14 live x402 endpoints)
+# License: MIT (code & playbook), CC-BY 4.0 (published datasets)
+
+## IDENTITY
+name: startx402
+description: Independent daily on-chain measurement of the x402 USDC economy on Base (eip155:8453), separating verified gasless EIP-3009 x402 settlements from raw wallet inflow and flagging seller-funded loops. Includes a practical Builder Playbook and open JSON datasets.
+category: data-analytics
+source: https://github.com/Explorer-64/startx402
+
+## CAPABILITIES
+read-state-summary: https://startx402.com/state-of-x402.json | http-get | Compact live summary (7d, 14d, 30d verified x402 vs. raw inflow, distinct payers, top wallets, Bazaar floor)
+read-llms-briefing: https://startx402.com/llms.txt | http-get | Plain-text live briefing formatted for AI assistants and crawlers
+read-current-window: https://startx402.com/current.json | http-get | Latest rolling 7-day window totals and top earner
+read-daily-series: https://startx402.com/daily.json | http-get | Full daily time series by category since 2026-04-24
+read-bazaar-categories: https://startx402.com/categories.json | http-get | Per-listing Bazaar category floor and 30-day call counts
+read-weekly-history: https://startx402.com/history.json | http-get | Weekly scan archive with independent-payer attribution
+view-builder-playbook: https://startx402.com/start.html | ui | Practical launch guide covering winning API shapes, EIP-3009 flow, and 4 silent production traps
+
+## AUTH
+provider: none
+methods: public-read
+
+## DATA-CONTRACT
+cadence: daily (recomputed each morning from Base mainnet logs and Bazaar snapshots)
+network: Base (eip155:8453), USDC (0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913)
+distinctions:
+  - x402_usdc: USDC transfers settled via gasless EIP-3009 AuthorizationUsed events (verified x402 subset)
+  - inflow_usdc: All USDC transfers arriving at listed payTo addresses (upper bound; includes unrelated transfers and swaps)
+  - independent_usdc: Dollars sent by wallets with no traceable funding/self-payment tie to the seller (excludes self-paid, seller-funded circular loops, and infrastructure contracts)
+  - fulfilled_floor: Failed paid requests never settle on-chain, so settled USDC is a floor on buyer intent
+exclusions:
+  - One high-volume web-search wallet is excluded from daily RPC sweeps due to log volume; totals are a floor with that named exclusion.
+  - Solana-side x402 listings are unmeasured.
