@@ -10,13 +10,20 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://startx402.com/">
 <title>State of x402 — Live On-Chain Demand Monitor | startx402.com</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
+<link rel="manifest" href="/manifest.json" />
+<meta name="theme-color" content="#2a78d6" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="apple-mobile-web-app-title" content="startx402" />
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 <div class="wrap">
   <header class="topbar">
     <div class="brand">
-      <span class="brand-mark" aria-hidden="true">402</span>
+      <img class="brand-mark" src="/icons/icon-192x192-any.png" alt="startx402" width="34" height="34">
       <div class="brand-text">
         <span class="brand-name">x402 Demand Monitor</span>
         <span class="brand-host">startx402.com</span>
@@ -291,5 +298,6 @@
 <script src="js/modal.js"></script>
 <script src="js/tables.js"></script>
 <script src="js/main.js"></script>
+<script>if ('serviceWorker' in navigator) navigator.serviceWorker.register('/sw.js').catch(() => {});</script>
 </body>
 </html>
