@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Practical builder playbook for launching a paid x402 API on Base — what actually sells, how gasless EIP-3009 payments work, and the four silent production traps to avoid.">
+<link rel="canonical" href="https://startx402.com/start.html">
+<meta property="og:title" content="Start Building on x402 — Builder Playbook | startx402.com">
+<meta property="og:description" content="Launch an x402 API on Base without stepping on silent landmines. Lessons from 14 live endpoints and daily on-chain settlement data.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://startx402.com/start.html">
+<title>Start Building on x402 — Builder Playbook | startx402.com</title>
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="start.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="/" style="text-decoration:none">
+      <span class="brand-mark" aria-hidden="true">402</span>
+      <div class="brand-text">
+        <span class="brand-name">x402 Demand Monitor</span>
+        <span class="brand-host">startx402.com</span>
+      </div>
+    </a>
+    <nav class="topnav" aria-label="Page sections">
+      <a href="/">Live Monitor</a>
+      <a href="/start.html" class="nav-active">Start Building</a>
+      <a href="#shapes">What Sells</a>
+      <a href="#traps">Launch Traps</a>
+      <a href="#checklist">Checklist</a>
+    </nav>
+    <button class="themebtn" id="themebtn" type="button" aria-label="Toggle color theme" title="Toggle light/dark theme">
+      <span class="theme-icon" id="themeicon" aria-hidden="true">◐</span>
+      <span class="theme-lbl" id="themelbl">Theme</span>
+    </button>
+  </header>
+
+  <div class="hero">
+    <div class="hero-top">
+      <span class="live-pill"><span class="pulse" aria-hidden="true"></span>Builder Playbook · From 14 Live x402 Endpoints</span>
+      <span class="hero-meta">Backed by daily Base USDC on-chain scans</span>
+    </div>
+    <h1>Launch an x402 endpoint without stepping on the silent landmines.</h1>
+    <p class="hero-lead">
+      Most x402 tutorials stop the moment your middleware returns HTTP 402. This guide covers
+      what actually happens after you ship: which API shapes earn repeat agent calls, why
+      micropayment math works on Base, and the four production traps we caught running live
+      endpoints.
+    </p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="#traps">See the 4 Launch Traps ↓</a>
+      <a class="btn-secondary" href="/">← Back to Live Demand Monitor</a>
+    </div>
+  </div>
+
+  <div class="stat-strip">
+    <div class="stat-card">
+      <div class="stat-k">Why Now · Real Growth</div>
+      <div class="stat-v">4.6× volume</div>
+      <p>Verified EIP-3009 x402 volume climbed from ~$461/day to ~$2,132/day over 19 weeks while average payment size grew 5.7× ($0.02 → $0.12+).</p>
+    </div>
+    <div class="stat-card">
+      <div class="stat-k">Unit Economics</div>
+      <div class="stat-v">~100% net</div>
+      <p>A $0.05 card sale costs ~$0.30 to process. On Base via x402, the facilitator covers gas — a $0.006 or $0.25 call settles with no account and no card fee.</p>
+    </div>
+    <div class="stat-card">
+      <div class="stat-k">Early-Mover Advantage</div>
+      <div class="stat-v">Wide open</div>
+      <p>One voice-API leader still carries more than half of measured x402 revenue. Funded buyer wallets are active today across hundreds of thinly served niches.</p>
+    </div>
+  </div>
+
+  <section id="shapes">
+    <div class="sec-head">
+      <h2>1. Pick an API shape that agents call repeatedly</h2>
+      <p class="hint">The strongest predictor of recurring x402 revenue in our on-chain data is whether an autonomous workflow calls your endpoint <strong>many times inside one task</strong> or just once.</p>
+    </div>
+    <div class="shape-grid">
+      <div class="shape-card shape-win">
+        <span class="shape-badge">Highest Traction</span>
+        <h3>Agent-loop primitives</h3>
+        <p>Tools an agent invokes multiple times per run to gather context, verify facts, or stream session work. These dominate paid call counts and repeat payers.</p>
+        <ul>
+          <li><strong>Realtime voice &amp; streaming sessions</strong> (top earner at ~$9k/week)</li>
+          <li><strong>Web, neural &amp; entity search</strong> (Exa, bulk search, deep research)</li>
+          <li><strong>Pay-per-call AI inference</strong> (OpenAI-compatible models, no API key signup)</li>
+          <li><strong>Data enrichment, lookups &amp; verification</strong> (high frequency, low friction)</li>
+        </ul>
+      </div>
+      <div class="shape-card shape-alt">
+        <span class="shape-badge">Lower Frequency</span>
+        <h3>One-shot output endpoints</h3>
+        <p>Endpoints an agent calls once at the end of a workflow — like generating a single image or rendering one PDF. Still useful, just lower call velocity per buyer.</p>
+        <ul>
+          <li><strong>Price per job, not sub-cent</strong> — fewer calls means each call must carry real value</li>
+          <li><strong>Bundle into a workflow</strong> — pair with a validation, parsing, or lookup route</li>
+          <li><strong>Make discovery effortless</strong> — clear input/output schemas win agent selection</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="sec-head">
+      <h2>2. How an x402 payment clears (in four steps)</h2>
+      <p class="hint">No API keys, no OAuth, no Stripe onboarding, and buyer wallets hold zero ETH for gas.</p>
+    </div>
+    <div class="flow">
+      <div class="flow-step">
+        <div class="flow-num">1</div>
+        <h3>Unpaid probe → 402</h3>
+        <p>Client calls your route without payment. Middleware returns <code>402 Payment Required</code> with price, Base USDC asset, and your <code>payTo</code> wallet.</p>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">2</div>
+        <h3>Client signs EIP-3009</h3>
+        <p>The agent signs an off-chain gasless USDC <code>transferWithAuthorization</code> matching your terms. No gas token needed.</p>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">3</div>
+        <h3>Retry with header</h3>
+        <p>Client retries the request carrying the signed payload in the <code>PAYMENT-SIGNATURE</code> header.</p>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">4</div>
+        <h3>Verify, serve, settle</h3>
+        <p>Facilitator verifies the signature, your handler executes and returns <code>200 OK</code>, and the facilitator settles USDC on-chain.</p>
+      </div>
+    </div>
+    <pre class="codeblock"># Quick sanity check on any live x402 route — an empty POST must return HTTP 402, never 400 or 403:
+curl -i -X POST https://your-domain.com/your-x402-route</pre>
+  </section>
+
+  <section id="traps">
+    <div class="sec-head">
+      <h2>3. Avoid the 4 silent launch traps</h2>
+      <p class="hint">Every failure below looks healthy on unpaid probes and directory dashboards while silently dropping real paying callers. All four were caught in production across our own endpoints.</p>
+    </div>
+    <div class="traps-grid">
+      <div class="trap">
+        <div class="trap-head">
+          <span class="trap-num">Trap 1</span>
+          <h3>Body validation runs before x402 middleware</h3>
+        </div>
+        <p>Bazaar's discovery crawler probes your endpoint with an empty <code>POST</code>. If your framework validates the JSON body first and returns <code>400</code>, the crawler never sees a <code>402</code> challenge and your listing never indexes.</p>
+        <div class="trap-fix"><strong>Fix:</strong> Mount x402 payment middleware <em>before</em> request-body validation so unpaid empty requests always return <code>402</code>.</div>
+      </div>
+
+      <div class="trap">
+        <div class="trap-head">
+          <span class="trap-num">Trap 2</span>
+          <h3>Route description is longer than ~511 characters</h3>
+        </div>
+        <p>Exceeding ~511 characters in a route's x402 description causes every real payment on that endpoint to fail with <code>paymentPayload is invalid</code> — which looks like a buyer SDK bug even though the cause is your own metadata.</p>
+        <div class="trap-fix"><strong>Fix:</strong> Keep every route <code>description</code> crisp and under 400 characters. Put long docs in your schema or website instead.</div>
+      </div>
+
+      <div class="trap">
+        <div class="trap-head">
+          <span class="trap-num">Trap 3</span>
+          <h3>CDN / Worker caches 402 on PAYMENT-SIGNATURE</h3>
+        </div>
+        <p>Caching <code>402</code> responses at Cloudflare or a reverse proxy while only bypassing on <code>X-PAYMENT</code> breaks modern SDK clients — they send <code>PAYMENT-SIGNATURE</code> and silently receive a cached <code>402</code> without ever hitting your server.</p>
+        <div class="trap-fix"><strong>Fix:</strong> Bypass cache whenever <code>PAYMENT-SIGNATURE</code> or <code>X-PAYMENT</code> is present, and exempt x402 routes from Bot Integrity Challenges.</div>
+      </div>
+
+      <div class="trap">
+        <div class="trap-head">
+          <span class="trap-num">Trap 4</span>
+          <h3>30-day Bazaar pruning &amp; silent post-payment 5xxs</h3>
+        </div>
+        <p>Bazaar removes listings after exactly 30 days with zero settled calls. Meanwhile, if your handler throws a <code>500</code> after payment verification, settlement never fires — leaving zero trace on-chain or in directory health scores.</p>
+        <div class="trap-fix"><strong>Fix:</strong> Alert on any 5xx on paid routes in your own server logs, and run an automated real paid smoke-test inside every 25-day window.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="checklist">
+    <div class="sec-head">
+      <h2>4. Pre-launch checklist</h2>
+      <p class="hint">Click each item as you verify it before announcing your endpoint.</p>
+    </div>
+    <div class="check-list">
+      <label class="check-item"><input type="checkbox"><span>Empty <code>POST</code> without headers returns <code>402</code> with valid Base USDC payment terms (not <code>400</code> or <code>403</code>).</span></label>
+      <label class="check-item"><input type="checkbox"><span>Every route <code>description</code> is under 400 characters (safely below the ~511-char failure edge).</span></label>
+      <label class="check-item"><input type="checkbox"><span>CDN / Cloudflare bypasses cache on both <code>PAYMENT-SIGNATURE</code> and <code>X-PAYMENT</code>, and allows bare HTTP clients.</span></label>
+      <label class="check-item"><input type="checkbox"><span>Completed at least one real paid end-to-end call on Base mainnet and confirmed on-chain USDC settlement.</span></label>
+      <label class="check-item"><input type="checkbox"><span>Server logging alerts on any <code>5xx</code> after payment verification (since failed calls never appear on-chain).</span></label>
+      <label class="check-item"><input type="checkbox"><span>Scheduled a periodic paid keep-alive check (&lt; 25 days) so Bazaar doesn't prune idle listings at day 30.</span></label>
+    </div>
+  </section>
+
+  <section class="opendata">
+    <div class="sec-head">
+      <h2>Resources &amp; live examples</h2>
+      <p class="hint">Official x402 references, our open market data, and live production endpoints you can inspect today.</p>
+    </div>
+    <div class="data-grid">
+      <a class="data-item" href="https://x402.org" target="_blank" rel="noopener">
+        <span class="data-name">x402.org ↗</span>
+        <span class="data-desc">Official x402 protocol specification, quickstarts, and middleware SDKs</span>
+      </a>
+      <a class="data-item" href="https://github.com/coinbase/x402" target="_blank" rel="noopener">
+        <span class="data-name">github.com/coinbase/x402 ↗</span>
+        <span class="data-desc">Open-source reference implementations for Node, Python, Go, and facilitators</span>
+      </a>
+      <a class="data-item" href="https://docs.cdp.coinbase.com/x402/welcome" target="_blank" rel="noopener">
+        <span class="data-name">CDP x402 &amp; Bazaar Docs ↗</span>
+        <span class="data-desc">Facilitator integration and Bazaar discovery registration guide</span>
+      </a>
+      <a class="data-item" href="/">
+        <span class="data-name">Live Demand Monitor →</span>
+        <span class="data-desc">Daily Base USDC settlements, top earning wallets, and category trends</span>
+      </a>
+      <a class="data-item" href="https://stackbill.app" target="_blank" rel="noopener">
+        <span class="data-name">StackBill ↗</span>
+        <span class="data-desc">Live x402 invoicing &amp; business document APIs in production</span>
+      </a>
+      <a class="data-item" href="https://dicta-notes.com" target="_blank" rel="noopener">
+        <span class="data-name">Dicta-Notes ↗</span>
+        <span class="data-desc">Live x402 audio transcription endpoint in production</span>
+      </a>
+      <a class="data-item" href="https://github.com/Explorer-64/startx402" target="_blank" rel="noopener">
+        <span class="data-name">github.com/Explorer-64/startx402 ↗</span>
+        <span class="data-desc">Open-source site &amp; playbook — open a PR to add a new x402 launch trap or fix</span>
+      </a>
+    </div>
+    <p class="operated">Maintained by the team behind
+      <a href="https://stackbooks.app" rel="noopener">StackBooks</a>,
+      <a href="https://stackbill.app" rel="noopener">StackBill</a>,
+      <a href="https://dicta-notes.com" rel="noopener">Dicta-Notes</a>, and
+      <a href="https://imagcon.app" rel="noopener">Imagcon</a>.
+    </p>
+  </section>
+
+  <footer>
+    Built from daily on-chain Base USDC measurements and production lessons running live x402 endpoints.
+    All market data on <a href="/">startx402.com</a> is open under CC-BY 4.0.
+  </footer>
+</div>
+
+<script>
+(function () {
+  function isDark() {
+    var cur = document.documentElement.getAttribute('data-theme');
+    return cur ? cur === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  }
+  function sync() {
+    var d = isDark();
+    document.getElementById('themeicon').textContent = d ? '☀' : '☾';
+    document.getElementById('themelbl').textContent = d ? 'Light' : 'Dark';
+  }
+  sync();
+  document.getElementById('themebtn').addEventListener('click', function () {
+    document.documentElement.setAttribute('data-theme', isDark() ? 'light' : 'dark');
+    sync();
+  });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,41 @@
+# startx402.com — Live On-Chain State of the x402 Economy
+
+> Independent, daily on-chain measurement of x402 micropayments on Base (USDC).
+> Updated automatically every day. Free to cite and reuse under CC-BY 4.0 (https://startx402.com).
+
+## Live Snapshot (as of 2026-12-28, 249 consecutive days measured since 2026-04-24)
+
+- **Last 14 days (filtered x402):** $29,273 total ($2,091/day) across 329,295 transactions, 2,048 distinct payers, and 365 active seller wallets.
+- **Last 30 days (filtered x402):** $61,134 total ($2,038/day) across 3,405 distinct payers.
+- **Raw wallet inflow vs. real x402 (14d):** $291,664 arrived at tracked seller wallets, of which **10.0%** was gasless EIP-3009 x402 settlement. Unfiltered wallet inflow heavily overstates x402 demand.
+- **Concentration:** The single largest seller accounts for **57.7%** of measured x402 revenue. Excluding the #1 seller, the rest of the tracked 695-wallet economy averaged **$885/day** over the last 14 days.
+- **Bazaar catalogue (2026-12-29):** 60,138 active Base listings.
+
+## Top Sellers by Filtered x402 Revenue (Last 14 Days)
+
+- Realtime speech-to-text sessions (dTelecom): $16,890 x402 (7,746 txs, 26 payers; raw inflow $16,890)
+- Gateway health probe for x402 settlement checks: $3,529 x402 (73,024 txs, 452 payers; raw inflow $4,418)
+- Deep person research and enrichment: $1,950 x402 (99,736 txs, 47 payers; raw inflow $1,950)
+- AI inference / OpenAI-compatible Venice API access. Pay USDC, receive a live Ven: $1,322 x402 (65 txs, 23 payers; raw inflow $1,960)
+- Bitrefill — gift cards, eSIMs, mobile top-ups: $1,317 x402 (718 txs, 97 payers; raw inflow $251,445)
+- Firebase ID tokens for callable APIs: $1,286 x402 (106 txs, 44 payers; raw inflow $10,880)
+- Exa — neural search across the web: $629 x402 (42,615 txs, 114 payers; raw inflow $629)
+
+## Methodology & Caveats
+
+- Every day we scan Base USDC `Transfer` logs to 695 tracked x402 `payTo` wallets and intersect them with EIP-3009 `AuthorizationUsed` events (gasless facilitator settlement), separating seller self-relayed checkouts (e.g. Bitrefill) back out of x402.
+- One high-volume web-search wallet is excluded from daily sweeps because its RPC log volume defeats full queries; totals are a floor with that named exclusion.
+- Bazaar's `calls30d x price` is a lower-bound floor that omits unlisted sellers (including the #1 seller by volume).
+
+## Open Data Endpoints (Free, CC-BY 4.0)
+
+- Live summary JSON: https://startx402.com/state-of-x402.json
+- Current 7-day window: https://startx402.com/current.json
+- Full daily series (249 days): https://startx402.com/daily.json
+- Bazaar per-listing categories: https://startx402.com/categories.json
+- Weekly history: https://startx402.com/history.json
+- Interactive dashboard: https://startx402.com/
+
+## Operated By
+
+Built and maintained by the team behind [StackBooks](https://stackbooks.app) (MCP & small-business accounting suite), [StackBill](https://stackbill.app) (live x402 invoicing & document-parsing APIs), [Dicta-Notes](https://dicta-notes.com), and [Imagcon](https://imagcon.app).

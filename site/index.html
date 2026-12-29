@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Independent daily on-chain measurement of x402 USDC micropayments on Base — tracking real agent-to-API demand, top earning endpoints, and open categories. Free open data (CC-BY 4.0).">
+<link rel="canonical" href="https://startx402.com/">
+<meta property="og:title" content="State of x402 — Live On-Chain Demand Monitor">
+<meta property="og:description" content="Daily EIP-3009 on-chain measurement of the x402 economy on Base. Real agent-to-API payments are live — see what is selling and where the market is still wide open.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://startx402.com/">
+<title>State of x402 — Live On-Chain Demand Monitor | startx402.com</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">402</span>
+      <div class="brand-text">
+        <span class="brand-name">x402 Demand Monitor</span>
+        <span class="brand-host">startx402.com</span>
+      </div>
+    </div>
+    <nav class="topnav" aria-label="Page sections">
+      <a href="/start.html" class="nav-cta">Start Building</a>
+      <a href="#trends">Trends</a>
+      <a href="#categories">Categories</a>
+      <a href="#earners">Top Earners</a>
+      <a href="#methodology" id="methodlink">Methodology</a>
+      <a href="#open-data">Open Data</a>
+    </nav>
+    <button class="themebtn" id="themebtn" type="button" aria-label="Toggle color theme" title="Toggle light/dark theme">
+      <span class="theme-icon" id="themeicon" aria-hidden="true">◐</span>
+      <span class="theme-lbl" id="themelbl">Theme</span>
+    </button>
+  </header>
+
+  <div class="hero">
+    <div class="hero-top">
+      <span class="live-pill" id="livepill"><span class="pulse" aria-hidden="true"></span>Base USDC · Live On-Chain</span>
+      <span class="hero-meta" id="sub">Loading on-chain metrics…</span>
+    </div>
+    <h1>Real agent-to-API payments are live — and the field is still wide open.</h1>
+    <p class="hero-lead">
+      Measured directly from gasless EIP-3009 USDC settlements on Base. Autonomous buyers are
+      already paying per call for live APIs every day, while most categories still have active
+      demand and room for early movers to establish themselves.
+    </p>
+    <div class="hero-actions">
+      <a class="btn-primary" href="/start.html">Start Building on x402 →</a>
+      <a class="btn-secondary" href="#trends">Explore Live Data ↓</a>
+    </div>
+    <div class="hero-foot">
+      <span class="floor-note">Figures count verified settled USDC only — actual buyer demand is a floor, not a ceiling.</span>
+      <a class="hero-link" href="#methodology" id="methodlink2">How we measure →</a>
+    </div>
+  </div>
+
+  <div class="tiles" id="tiles"></div>
+
+  <div class="signals" id="signals">
+    <div class="sig">
+      <div class="sig-tag">01 · Proven Demand</div>
+      <div class="sig-title">Real APIs are already clearing revenue</div>
+      <p>Top live endpoints — speech-to-text, research enrichment, AI inference, and search — are pulling in automated USDC settlements every day with zero gas friction for buyers.</p>
+    </div>
+    <div class="sig">
+      <div class="sig-tag">02 · Early-Mover Window</div>
+      <div class="sig-title" id="sig-open-title">One category still carries most of the volume</div>
+      <p>High concentration means the market is early, not crowded. Outside the breakout leaders, paying wallets are active across hundreds of endpoints with little polished competition.</p>
+    </div>
+    <div class="sig">
+      <div class="sig-tag">03 · Clean Signal</div>
+      <div class="sig-title">Filtered strictly to x402 settlements</div>
+      <p>We strip out unrelated wallet transfers so builders see true x402 volume, not noise — and because failed paid requests never settle on-chain, settled volume is a conservative floor.</p>
+    </div>
+  </div>
+
+  <section id="trends">
+    <div class="sec-head">
+      <div>
+        <h2>Market trend</h2>
+        <p class="hint" id="headhint"></p>
+      </div>
+    </div>
+    <div class="scroll" id="headline"></div>
+    <div class="legend" id="headlegend"></div>
+  </section>
+
+  <section id="categories">
+    <div class="sec-head">
+      <div>
+        <h2>Category trends</h2>
+        <p class="hint" id="multhint">One panel per category, sorted by all-time inflow. Click any category to drill into daily x402 activity and top wallets.
+          <span class="legend" style="display:inline-flex;gap:14px;margin-left:6px;vertical-align:middle">
+            <span><i class="sw" style="background:var(--s8);opacity:.55"></i>other wallet inflow</span>
+            <span><i class="sw" style="background:var(--s1)"></i>paid via x402</span>
+          </span>
+        </p>
+      </div>
+    </div>
+    <p class="degraded" id="degraded" hidden>daily series unavailable — showing weekly scans</p>
+    <div class="rangebar" id="rangebar" hidden>
+      <button type="button" data-range="7" aria-pressed="false">7d</button>
+      <button type="button" data-range="14" aria-pressed="false">14d</button>
+      <button type="button" data-range="30" aria-pressed="true">30d</button>
+      <button type="button" data-range="all" aria-pressed="false" id="rangeall">All</button>
+    </div>
+    <div class="mult" id="multiples"></div>
+  </section>
+
+  <section id="earners">
+    <div class="sec-head">
+      <div>
+        <h2>Top earning wallets</h2>
+        <p class="hint">Latest scan, ranked by verified x402 USDC. Hover any independent figure, average transfer, or payer count for breakdown details. ⟳ marks a wallet that has also paid itself.</p>
+      </div>
+    </div>
+    <div class="scroll"><table id="wallets"></table></div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <div>
+        <h2>Inflow by category — upper bound</h2>
+        <p class="hint" id="snaphint"></p>
+      </div>
+    </div>
+    <div class="scroll" id="barchart"></div>
+  </section>
+
+  <section>
+    <div class="sec-head">
+      <div>
+        <h2>All categories</h2>
+        <p class="hint">Latest scan. A bolded 1-wallet share is 90%+ — a single breakout provider leading that category. Hover it to see who.</p>
+      </div>
+    </div>
+    <div class="scroll"><table id="cattable"></table></div>
+  </section>
+
+  <div class="cta-banner">
+    <div class="cta-copy">
+      <div class="cta-k">Ready to launch on x402?</div>
+      <div class="cta-title">Ship an endpoint without hitting the 4 silent traps</div>
+      <p>Read our practical playbook from running 14 live x402 routes — winning API shapes, unit economics, and the pre-launch checklist.</p>
+    </div>
+    <a class="btn-primary" href="/start.html">Open Builder Playbook →</a>
+  </div>
+
+  <details class="method" id="methodology">
+    <summary>
+      <div class="method-sum">
+        <span class="method-title">Methodology &amp; how to read this data</span>
+        <span class="method-sub">EIP-3009 filtering, fulfilled-demand floor, exclusions, and independent-payer attribution</span>
+      </div>
+      <span class="method-chev" aria-hidden="true">Show details</span>
+    </summary>
+    <div class="method-body">
+      <p class="method-lead">Every figure here counts <strong>fulfilled</strong> demand. A buyer whose
+        payment verifies and whose request then fails leaves no trace: settlement never fires, so
+        the attempt is absent from this chain data, from Bazaar's call counts, and from directory
+        health scores — which probe the unpaid challenge and read healthy throughout. Measured on
+        one operator's server logs, 4 of 7 paid attempts on a live endpoint failed that way in a
+        month. Treat settled USDC as a floor on demand, and note that the size of the gap is not
+        observable from outside.</p>
+      <ul>
+        <li><strong>Two different numbers appear on this page, and the gap between them matters.</strong>
+          <em>Inflow</em> is every USDC transfer arriving at an address some listing names as its
+          <code>payTo</code>. <em>Paid via x402</em> counts only transfers settled by a gasless
+          EIP-3009 authorization, which is the mechanism x402 pays through: the facilitator submits
+          the transaction and covers the gas, which is why buyer wallets hold no ETH. A wallet
+          receives everything sent to it, so inflow includes swaps, client invoices and personal
+          transfers. Measured over the last 7 days, x402 was about 7.5%–11% of total inflow but
+          98.6% of the transactions — a handful of large ordinary transfers were carrying the raw
+          inflow figure.</li>
+        <li><strong>EIP-3009 is not exclusively x402.</strong> It means a gasless relayed
+          payment, and other systems use it. The filtered figure is best read as "relayed
+          micropayments to listed x402 wallets" — vastly tighter than inflow, not a perfect
+          fence.</li>
+        <li><strong>One large wallet is excluded entirely.</strong> Its log volume defeats the
+          chain queries at usable ranges, so it contributes nothing to any figure here. Sampled
+          directly it is 100% x402, and on 2026-07-28 it was running roughly five times the rest
+          of the measured market — while today it is near zero. Every total on this page is a
+          floor with that named hole in it.</li>
+        <li><strong>The demand-class split still partitions INFLOW, not x402.</strong> External,
+          rail, self-test and infra were computed against every dollar arriving at a wallet.
+          They remain useful for judging a payer relationship; they do not add up to the x402
+          figure, and rebuilding them against it is outstanding work.</li>
+        <li><strong>Read the independent column, not the USDC column.</strong> Every dollar here
+          is attributed to the wallet that sent it, and a dollar only counts as demand if that
+          wallet was a stranger. Three kinds are excluded: the seller paying <em>itself</em>; a
+          payer the seller <em>funded</em> inside the window; and a verified
+          <em>infrastructure</em> contract such as a DEX settling a swap.</li>
+        <li><strong>Buying from many sellers is not disqualifying.</strong> A "pays 20+ sellers,
+          so it's just crawling" filter used to run here and it was wrong — the largest such
+          wallet has over 3,000 transactions of its own and uses several services heavily for
+          months. It is a broad-consumption agent, and for one seller it was the only genuine
+          sale they had ever made. Payer breadth is now shown, never subtracted. Judging it is
+          yours; deleting it was not defensible.</li>
+        <li><strong>Excluded is not the same as fraudulent.</strong> A provider running paid
+          probes against its own endpoint to check it works produces the identical on-chain
+          trace to one manufacturing volume — the difference is intent, and intent is not on
+          the chain. Refunds, credits and paying a partner who also buys look the same again.
+          All of it is excluded for one reason only: nobody chose to buy. That makes a high
+          non-independent share a reason to discount a number, never an accusation.</li>
+        <li><strong>What this misses.</strong> Only direct loops are visible — seller →
+          intermediary → buyer defeats it, as does funding buyers in ETH rather than USDC. So
+          independent revenue is an <em>upper</em> bound on demand, not a floor.</li>
+        <li><strong>Check the 1-wallet share before reading a category total.</strong> Several
+          categories are currently led by a single breakout provider. A category earning real
+          money at 90%+ concentration shows buyers exist, while leaving room for a second strong
+          entrant to test demand.</li>
+        <li><strong>"other" is not a category</strong> — it is whatever the classifier failed to
+          match, so it is always large and always mixed. Read its top wallets, not its total.</li>
+        <li><strong>Transactions are not demand on their own.</strong> One wallet can contribute
+          many sub-cent transactions and skew raw counts. Always read transaction counts alongside
+          settled USDC and distinct payers.</li>
+        <li><strong>Average per transfer is a quick sanity check.</strong> Hover it to see the
+          price the seller actually advertises. A listing charging $0.25 that receives $2,120 per
+          transfer is not being paid per call — though prepaid credit and session blocks can
+          legitimately produce larger transfers. Treat a mismatch as a question, never as a
+          verdict.</li>
+        <li><strong>Transfers to a payTo address are an upper bound</strong> on that endpoint's
+          x402 revenue — the wallet may receive unrelated transfers.</li>
+      </ul>
+    </div>
+  </details>
+
+  <section class="opendata" id="open-data">
+    <div class="sec-head">
+      <div>
+        <h2>Open data (free, CC-BY 4.0)</h2>
+        <p class="hint">Updated automatically every morning from Base on-chain logs and daily
+          Bazaar snapshots. Free to use, cite, or feed into agents and dashboards with
+          attribution to <strong>startx402.com</strong>.</p>
+      </div>
+    </div>
+    <div class="data-grid">
+      <a class="data-item" href="/state-of-x402.json">
+        <span class="data-name">state-of-x402.json</span>
+        <span class="data-desc">Compact live summary (7d / 14d / 30d filtered x402 vs. inflow, top wallets, Bazaar floor)</span>
+      </a>
+      <a class="data-item" href="/llms.txt">
+        <span class="data-name">llms.txt</span>
+        <span class="data-desc">Plain-text live briefing formatted for AI assistants and crawlers</span>
+      </a>
+      <a class="data-item" href="/current.json">
+        <span class="data-name">current.json</span>
+        <span class="data-desc">Latest rolling 7-day window totals and top earner</span>
+      </a>
+      <a class="data-item" href="/daily.json">
+        <span class="data-name">daily.json</span>
+        <span class="data-desc">Full daily series by category since 2026-04-24</span>
+      </a>
+      <a class="data-item" href="/categories.json">
+        <span class="data-name">categories.json</span>
+        <span class="data-desc">Per-listing Bazaar category floor and call counts</span>
+      </a>
+      <a class="data-item" href="/history.json">
+        <span class="data-name">history.json</span>
+        <span class="data-desc">Weekly scan archive and category breakdown</span>
+      </a>
+      <a class="data-item" href="https://github.com/Explorer-64/startx402" target="_blank" rel="noopener">
+        <span class="data-name">github.com/Explorer-64/startx402 ↗</span>
+        <span class="data-desc">Open-source dashboard, builder playbook, and issue tracker for new launch traps</span>
+      </a>
+    </div>
+    <p class="operated">Operated by the team behind
+      <a href="https://stackbooks.app" rel="noopener">StackBooks</a> (MCP &amp; small-business accounting),
+      <a href="https://stackbill.app" rel="noopener">StackBill</a> (live x402 invoicing &amp; document APIs),
+      <a href="https://dicta-notes.com" rel="noopener">Dicta-Notes</a>, and
+      <a href="https://imagcon.app" rel="noopener">Imagcon</a>.
+    </p>
+  </section>
+
+  <footer id="foot"></footer>
+</div>
+<div class="tip" id="tip"></div>
+<div id="modalroot"></div>
+
+<script src="js/format.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/series.js"></script>
+<script src="js/panels.js"></script>
+<script src="js/modal.js"></script>
+<script src="js/tables.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

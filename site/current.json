@@ -1,0 +1,29 @@
+{
+ "schema": 1,
+ "generated": "2026-12-29T15:26:51+00:00",
+ "window": {
+  "start": "2026-12-22",
+  "end": "2026-12-28",
+  "days": 7
+ },
+ "totals": {
+  "usdc": 140251.18,
+  "txs": 166257,
+  "wallets": 695,
+  "active": 324,
+  "external_usdc": 123927.25,
+  "external_is_upper_bound": true,
+  "x402_usdc": 14800.91,
+  "x402_txs": 162396
+ },
+ "top_wallet": {
+  "wallet": "0x47d3394c7234714e4b9e9b74827c12be847f9dda",
+  "label": "Realtime speech-to-text sessions (dTelecom)",
+  "usdc": 8568.6,
+  "x402_usdc": 8568.6,
+  "payers": 30,
+  "share": 0.5789,
+  "ranked_by": "x402_usdc"
+ },
+ "skipped_note": "One high-volume wallet (web search) is excluded from the daily sweep: its log volume defeats the RPC at any queryable range. The weekly series measured it by sampling at ~$24k/week, so this total runs correspondingly low."
+}

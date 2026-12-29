@@ -1,0 +1,137 @@
+/* ---------- Start Building Playbook (start.html) ---------- */
+.nav-active {
+  background: var(--s1-soft);
+  color: var(--s1) !important;
+  font-weight: 600;
+}
+
+.stat-strip {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px; margin-bottom: 20px;
+}
+.stat-card {
+  background: var(--surface-1); border: 1px solid var(--border);
+  border-radius: 13px; padding: 18px 20px; box-shadow: var(--shadow-sm);
+}
+.stat-k {
+  font-size: 11px; font-weight: 700; text-transform: uppercase;
+  letter-spacing: 0.05em; color: var(--s1); margin-bottom: 6px;
+}
+.stat-v {
+  font-size: 26px; font-weight: 700; letter-spacing: -0.025em;
+  line-height: 1.15; margin-bottom: 6px; font-variant-numeric: tabular-nums;
+}
+.stat-card p {
+  margin: 0; font-size: 13px; line-height: 1.5; color: var(--text-secondary);
+}
+
+/* ---------- Shape comparison ---------- */
+.shape-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px; margin-top: 14px;
+}
+.shape-card {
+  border-radius: 12px; padding: 18px 20px;
+  border: 1px solid var(--border); background: var(--plane);
+}
+.shape-card.shape-win {
+  border-color: var(--s1-border);
+  background: linear-gradient(180deg, var(--s1-soft), var(--plane) 55%);
+}
+.shape-badge {
+  display: inline-block; font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.04em;
+  padding: 3px 9px; border-radius: 999px; margin-bottom: 10px;
+}
+.shape-win .shape-badge { background: var(--s3-soft); color: var(--s3); }
+.shape-alt .shape-badge { background: var(--surface-2); color: var(--text-secondary); }
+.shape-card h3 { font-size: 16px; margin: 0 0 6px; letter-spacing: -0.01em; }
+.shape-card p { font-size: 13.5px; color: var(--text-secondary); margin: 0 0 12px; line-height: 1.55; }
+.shape-card ul { margin: 0; padding-left: 18px; }
+.shape-card li { font-size: 13px; color: var(--text-primary); margin-bottom: 5px; }
+
+/* ---------- 4-step payment flow ---------- */
+.flow {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px; margin-top: 14px;
+}
+.flow-step {
+  background: var(--plane); border: 1px solid var(--border);
+  border-radius: 11px; padding: 14px 15px; position: relative;
+}
+.flow-num {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 24px; height: 24px; border-radius: 7px;
+  background: var(--s1-soft); color: var(--s1);
+  font-size: 12px; font-weight: 700; margin-bottom: 8px;
+}
+.flow-step h3 { font-size: 13.5px; margin: 0 0 5px; }
+.flow-step p { font-size: 12.5px; color: var(--text-secondary); margin: 0; line-height: 1.45; }
+.flow-step code, .trap code, .check-list code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11.5px; background: var(--surface-2); padding: 1px 5px; border-radius: 4px;
+}
+
+/* ---------- 4 Silent Traps ---------- */
+.traps-grid {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px; margin-top: 14px;
+}
+.trap {
+  background: var(--plane); border: 1px solid var(--border);
+  border-radius: 12px; padding: 18px 20px;
+  display: flex; flex-direction: column; gap: 10px;
+}
+.trap-head { display: flex; align-items: center; gap: 9px; }
+.trap-num {
+  font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em;
+  color: var(--s2); background: rgba(235, 104, 52, 0.12);
+  padding: 2px 8px; border-radius: 999px; white-space: nowrap;
+}
+.trap h3 { font-size: 15px; margin: 0; letter-spacing: -0.01em; }
+.trap p { margin: 0; font-size: 13px; color: var(--text-secondary); line-height: 1.55; }
+.trap-fix {
+  margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border);
+  font-size: 13px; color: var(--text-primary); line-height: 1.5;
+}
+.trap-fix strong { color: var(--s3); }
+
+/* ---------- Interactive Checklist ---------- */
+.check-list {
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px; margin-top: 14px;
+}
+.check-item {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 12px 14px; border-radius: 10px;
+  background: var(--plane); border: 1px solid var(--border);
+  cursor: pointer; font-size: 13px; line-height: 1.45;
+  transition: border-color .15s, background .15s;
+}
+.check-item:hover { border-color: var(--s1-border); }
+.check-item input {
+  margin-top: 3px; accent-color: var(--s3); width: 15px; height: 15px; flex: none;
+}
+.check-item:has(input:checked) {
+  border-color: var(--s3); background: var(--s3-soft);
+}
+.check-item:has(input:checked) span {
+  text-decoration: line-through; opacity: 0.78;
+}
+
+/* ---------- Code snippet ---------- */
+.codeblock {
+  margin: 14px 0 0; padding: 14px 16px; border-radius: 10px;
+  background: var(--surface-2); border: 1px solid var(--border);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12.5px; line-height: 1.55; overflow-x: auto;
+  color: var(--text-primary);
+}
+
+@media (max-width: 860px) {
+  .stat-strip, .shape-grid, .traps-grid, .check-list { grid-template-columns: 1fr; }
+  .flow { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 520px) {
+  .flow { grid-template-columns: 1fr; }
+}

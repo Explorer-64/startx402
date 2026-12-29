@@ -1,0 +1,237 @@
+{
+ "schema": 1,
+ "source_day": "2026-12-29",
+ "method": "Per-listing calls30d x price from the Bazaar catalogue snapshot. A FLOOR: l30DaysTotalCalls undercounts badly (one of our own routes served ~8-10k requests in 30 days and Bazaar counted 15). Correctly attributed, unlike the per-wallet chain totals, because a listing has one description and one price.",
+ "network": "eip155:8453",
+ "excluded": {
+  "off_network": 1132,
+  "unpriced": 0,
+  "above_price_sanity": [
+   {
+    "resource": "https://api.bitrefill.com/x402/invoice/pay",
+    "price": 1000.0,
+    "calls30d": 18
+   },
+   {
+    "resource": "https://mudko.com/api/x402/bazaar-keepalive",
+    "price": 190.0,
+    "calls30d": 1
+   },
+   {
+    "resource": "https://mudko.com/api/x402/purchase",
+    "price": 450.0,
+    "calls30d": 1
+   },
+   {
+    "resource": "https://bodyforagents.com/request-human-property-inspection",
+    "price": 120.0,
+    "calls30d": 3
+   },
+   {
+    "resource": "https://www.blockchainiq.co/api/x402/v1/cardano/bundle",
+    "price": 129.0,
+    "calls30d": 2
+   }
+  ]
+ },
+ "categories": [
+  {
+   "category": "gaming-fun",
+   "listings": 1570,
+   "active_listings": 1569,
+   "calls30d": 199986,
+   "revenue30d": 3394092.21,
+   "wallets": 253,
+   "active_wallets": 253,
+   "median_price": 0.005,
+   "weighted_price": 16.971649
+  },
+  {
+   "category": "other",
+   "listings": 33258,
+   "active_listings": 33168,
+   "calls30d": 1325119,
+   "revenue30d": 101417.0,
+   "wallets": 1611,
+   "active_wallets": 1608,
+   "median_price": 0.005,
+   "weighted_price": 0.076534
+  },
+  {
+   "category": "crypto-data",
+   "listings": 8021,
+   "active_listings": 7997,
+   "calls30d": 3898355,
+   "revenue30d": 77529.71,
+   "wallets": 710,
+   "active_wallets": 710,
+   "median_price": 0.002,
+   "weighted_price": 0.019888
+  },
+  {
+   "category": "ocr-doc-parse",
+   "listings": 421,
+   "active_listings": 420,
+   "calls30d": 10859,
+   "revenue30d": 3686.62,
+   "wallets": 179,
+   "active_wallets": 178,
+   "median_price": 0.005,
+   "weighted_price": 0.339499
+  },
+  {
+   "category": "search-web-data",
+   "listings": 5538,
+   "active_listings": 5529,
+   "calls30d": 325428,
+   "revenue30d": 1926.41,
+   "wallets": 712,
+   "active_wallets": 712,
+   "median_price": 0.005,
+   "weighted_price": 0.00592
+  },
+  {
+   "category": "memory-storage",
+   "listings": 374,
+   "active_listings": 374,
+   "calls30d": 4142,
+   "revenue30d": 1245.84,
+   "wallets": 112,
+   "active_wallets": 112,
+   "median_price": 0.00375,
+   "weighted_price": 0.300782
+  },
+  {
+   "category": "llm-inference",
+   "listings": 1556,
+   "active_listings": 1554,
+   "calls30d": 99063,
+   "revenue30d": 797.0,
+   "wallets": 292,
+   "active_wallets": 291,
+   "median_price": 0.01,
+   "weighted_price": 0.008045
+  },
+  {
+   "category": "email-comms",
+   "listings": 885,
+   "active_listings": 885,
+   "calls30d": 79804,
+   "revenue30d": 730.91,
+   "wallets": 277,
+   "active_wallets": 277,
+   "median_price": 0.005,
+   "weighted_price": 0.009159
+  },
+  {
+   "category": "video-audio-gen",
+   "listings": 261,
+   "active_listings": 261,
+   "calls30d": 3189,
+   "revenue30d": 688.55,
+   "wallets": 70,
+   "active_wallets": 70,
+   "median_price": 0.03,
+   "weighted_price": 0.215915
+  },
+  {
+   "category": "image-gen",
+   "listings": 274,
+   "active_listings": 274,
+   "calls30d": 2361,
+   "revenue30d": 277.65,
+   "wallets": 80,
+   "active_wallets": 80,
+   "median_price": 0.03,
+   "weighted_price": 0.117601
+  },
+  {
+   "category": "verification-trust",
+   "listings": 3007,
+   "active_listings": 3003,
+   "calls30d": 12671,
+   "revenue30d": 234.38,
+   "wallets": 582,
+   "active_wallets": 581,
+   "median_price": 0.008,
+   "weighted_price": 0.018498
+  },
+  {
+   "category": "weather-geo",
+   "listings": 1206,
+   "active_listings": 1197,
+   "calls30d": 72181,
+   "revenue30d": 171.24,
+   "wallets": 291,
+   "active_wallets": 289,
+   "median_price": 0.004,
+   "weighted_price": 0.002372
+  },
+  {
+   "category": "tax-finance-calc",
+   "listings": 2625,
+   "active_listings": 2622,
+   "calls30d": 12248,
+   "revenue30d": 162.81,
+   "wallets": 331,
+   "active_wallets": 331,
+   "median_price": 0.005,
+   "weighted_price": 0.013293
+  },
+  {
+   "category": "transcription",
+   "listings": 309,
+   "active_listings": 308,
+   "calls30d": 1338,
+   "revenue30d": 41.42,
+   "wallets": 93,
+   "active_wallets": 93,
+   "median_price": 0.01,
+   "weighted_price": 0.03096
+  },
+  {
+   "category": "image-tools",
+   "listings": 486,
+   "active_listings": 483,
+   "calls30d": 3412,
+   "revenue30d": 33.19,
+   "wallets": 147,
+   "active_wallets": 147,
+   "median_price": 0.005,
+   "weighted_price": 0.009727
+  },
+  {
+   "category": "translation",
+   "listings": 198,
+   "active_listings": 198,
+   "calls30d": 505,
+   "revenue30d": 15.68,
+   "wallets": 74,
+   "active_wallets": 74,
+   "median_price": 0.005,
+   "weighted_price": 0.03105
+  },
+  {
+   "category": "code-exec",
+   "listings": 121,
+   "active_listings": 121,
+   "calls30d": 572,
+   "revenue30d": 11.47,
+   "wallets": 59,
+   "active_wallets": 59,
+   "median_price": 0.005,
+   "weighted_price": 0.02005
+  },
+  {
+   "category": "doc-generation",
+   "listings": 28,
+   "active_listings": 28,
+   "calls30d": 183,
+   "revenue30d": 8.86,
+   "wallets": 20,
+   "active_wallets": 20,
+   "median_price": 0.02,
+   "weighted_price": 0.048426
+  }
+ ]
+}

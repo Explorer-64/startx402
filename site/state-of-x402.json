@@ -1,0 +1,216 @@
+{
+  "schema": 1,
+  "generated": "2026-12-29T16:27:31+00:00",
+  "site": "https://startx402.com",
+  "license": "CC-BY-4.0",
+  "attribution": "x402 Demand Monitor (https://startx402.com)",
+  "coverage": {
+    "start_day": "2026-04-24",
+    "end_day": "2026-12-28",
+    "days_measured": 249,
+    "tracked_wallets": 695,
+    "network": "Base (eip155:8453), USDC"
+  },
+  "last_7d": {
+    "days": 7,
+    "start_day": "2026-12-22",
+    "end_day": "2026-12-28",
+    "inflow_usdc": 140251.18,
+    "x402_usdc": 14800.91,
+    "x402_share_of_inflow": 0.1055,
+    "x402_per_day": 2114.42,
+    "ex_top_seller_per_day": 890.33,
+    "top_seller_share": 0.5789,
+    "x402_txs": 162396,
+    "distinct_payers": 1421,
+    "active_sellers": 318
+  },
+  "last_14d": {
+    "days": 14,
+    "start_day": "2026-12-15",
+    "end_day": "2026-12-28",
+    "inflow_usdc": 291664.15,
+    "x402_usdc": 29273.36,
+    "x402_share_of_inflow": 0.1004,
+    "x402_per_day": 2090.95,
+    "ex_top_seller_per_day": 884.51,
+    "top_seller_share": 0.577,
+    "x402_txs": 329295,
+    "distinct_payers": 2048,
+    "active_sellers": 365
+  },
+  "last_30d": {
+    "days": 30,
+    "start_day": "2026-11-29",
+    "end_day": "2026-12-28",
+    "inflow_usdc": 651177.56,
+    "x402_usdc": 61133.85,
+    "x402_share_of_inflow": 0.0939,
+    "x402_per_day": 2037.79,
+    "ex_top_seller_per_day": 827.45,
+    "top_seller_share": 0.5939,
+    "x402_txs": 736071,
+    "distinct_payers": 3405,
+    "active_sellers": 423
+  },
+  "top_wallets_14d": [
+    {
+      "wallet": "0x47d3394c7234714e4b9e9b74827c12be847f9dda",
+      "label": "Realtime speech-to-text sessions (dTelecom)",
+      "x402_usdc": 16890.2,
+      "inflow_usdc": 16890.2,
+      "x402_txs": 7746,
+      "distinct_payers": 26
+    },
+    {
+      "wallet": "0x8b29dabd6fbb5a09dacbc7978eaed66a8540721d",
+      "label": "Gateway health probe for x402 settlement checks",
+      "x402_usdc": 3529.01,
+      "inflow_usdc": 4418.15,
+      "x402_txs": 73024,
+      "distinct_payers": 452
+    },
+    {
+      "wallet": "0x9fb365e4e9385e2a39febad70368267e6f571d9a",
+      "label": "Deep person research and enrichment",
+      "x402_usdc": 1950.19,
+      "inflow_usdc": 1950.19,
+      "x402_txs": 99736,
+      "distinct_payers": 47
+    },
+    {
+      "wallet": "0x213c8d7434e2ae7aa1c392767c5120778d413215",
+      "label": "AI inference / OpenAI-compatible Venice API access. Pay USDC, receive a live Ven",
+      "x402_usdc": 1322.5,
+      "inflow_usdc": 1960.47,
+      "x402_txs": 65,
+      "distinct_payers": 23
+    },
+    {
+      "wallet": "0x480cd46e6fade651a0437deadda53d5c8e7d846a",
+      "label": "Bitrefill \u2014 gift cards, eSIMs, mobile top-ups",
+      "x402_usdc": 1316.97,
+      "inflow_usdc": 251445.35,
+      "x402_txs": 718,
+      "distinct_payers": 97
+    },
+    {
+      "wallet": "0x3291e96b3bff7ed56e3ca8364273c5b4654b2b37",
+      "label": "Firebase ID tokens for callable APIs",
+      "x402_usdc": 1285.63,
+      "inflow_usdc": 10880.0,
+      "x402_txs": 106,
+      "distinct_payers": 44
+    },
+    {
+      "wallet": "0x325bdf6f7efab24a2210c48c1b64cab2eae1d430",
+      "label": "Exa \u2014 neural search across the web",
+      "x402_usdc": 629.4,
+      "inflow_usdc": 629.4,
+      "x402_txs": 42615,
+      "distinct_payers": 114
+    },
+    {
+      "wallet": "0x4df66b6c140778fe0717880a7c6dde5ea53acdea",
+      "label": "Bulk web search. Run up to 5 search queries in a single call and get ranked titl",
+      "x402_usdc": 362.98,
+      "inflow_usdc": 362.98,
+      "x402_txs": 11649,
+      "distinct_payers": 109
+    },
+    {
+      "wallet": "0x75ddd3c42eace13c59ea0cd1141b886a1c70d2a5",
+      "label": "Get paginated crypto funding rounds with investors, stage, and raised amounts.",
+      "x402_usdc": 345.2,
+      "inflow_usdc": 345.2,
+      "x402_txs": 1378,
+      "distinct_payers": 5
+    },
+    {
+      "wallet": "0x19a78b27a28ed93c3c914878bde7f2f843afaea8",
+      "label": "Frontier chat completions via Telnyx Inference (MiniMax M2.7). OpenAI-compatible",
+      "x402_usdc": 217.59,
+      "inflow_usdc": 224.64,
+      "x402_txs": 5787,
+      "distinct_payers": 36
+    }
+  ],
+  "bazaar_catalogue": {
+    "source_day": "2026-12-29",
+    "total_listings": 60138,
+    "note": "Bazaar calls30d x price is a floor that undercounts real volume and omits unlisted sellers.",
+    "top_categories": [
+      {
+        "category": "gaming-fun",
+        "listings": 1570,
+        "calls30d": 199986,
+        "revenue30d_floor": 3394092.21
+      },
+      {
+        "category": "other",
+        "listings": 33258,
+        "calls30d": 1325119,
+        "revenue30d_floor": 101417.0
+      },
+      {
+        "category": "crypto-data",
+        "listings": 8021,
+        "calls30d": 3898355,
+        "revenue30d_floor": 77529.71
+      },
+      {
+        "category": "ocr-doc-parse",
+        "listings": 421,
+        "calls30d": 10859,
+        "revenue30d_floor": 3686.62
+      },
+      {
+        "category": "search-web-data",
+        "listings": 5538,
+        "calls30d": 325428,
+        "revenue30d_floor": 1926.41
+      },
+      {
+        "category": "memory-storage",
+        "listings": 374,
+        "calls30d": 4142,
+        "revenue30d_floor": 1245.84
+      },
+      {
+        "category": "llm-inference",
+        "listings": 1556,
+        "calls30d": 99063,
+        "revenue30d_floor": 797.0
+      },
+      {
+        "category": "email-comms",
+        "listings": 885,
+        "calls30d": 79804,
+        "revenue30d_floor": 730.91
+      }
+    ]
+  },
+  "caveats": [
+    "Filtered x402 counts USDC transfers settled via gasless EIP-3009 AuthorizationUsed events, with seller self-relayed checkouts separated out.",
+    "Raw wallet inflow includes ordinary transfers, swaps, and non-x402 business receipts and is ~90% non-x402.",
+    "One high-volume web-search wallet is excluded from daily sweeps due to RPC log volume; totals are a floor with that named exclusion.",
+    "Tracked wallets come from the 2026-07-18 Bazaar seed (695 wallets); sellers listed only after July are outside the daily chain sweep."
+  ],
+  "open_data_files": {
+    "state_summary": "https://startx402.com/state-of-x402.json",
+    "llms_txt": "https://startx402.com/llms.txt",
+    "current_7d": "https://startx402.com/current.json",
+    "daily_series": "https://startx402.com/daily.json",
+    "bazaar_categories": "https://startx402.com/categories.json",
+    "weekly_history": "https://startx402.com/history.json"
+  },
+  "operated_by": {
+    "note": "Maintained by the team behind StackBooks, StackBill, Dicta-Notes, and Imagcon.",
+    "links": {
+      "StackBooks (MCP + business suite)": "https://stackbooks.app",
+      "StackBill (x402 invoicing & document APIs)": "https://stackbill.app",
+      "Dicta-Notes (x402 transcription)": "https://dicta-notes.com",
+      "Imagcon (x402 image & validation tools)": "https://imagcon.app"
+    }
+  }
+}
