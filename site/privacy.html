@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Privacy Policy for startx402.com — cookie-free, public on-chain x402 demand monitor.">
+<link rel="canonical" href="https://startx402.com/privacy.html">
+<title>Privacy Policy — startx402.com</title>
+<link rel="icon" href="/favicon.ico" sizes="48x48" />
+<link rel="manifest" href="/manifest.json" />
+<meta name="theme-color" content="#2a78d6" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header class="topbar">
+    <a class="brand" href="/" style="text-decoration:none">
+      <img class="brand-mark" src="/icons/icon-192x192-any.png" alt="startx402" width="34" height="34">
+      <div class="brand-text">
+        <span class="brand-name">x402 Demand Monitor</span>
+        <span class="brand-host">startx402.com</span>
+      </div>
+    </a>
+    <nav class="topnav" aria-label="Page sections">
+      <a href="/">Daily Monitor</a>
+      <a href="/start.html" class="nav-cta">Start Building</a>
+      <a href="https://github.com/Explorer-64/startx402" target="_blank" rel="noopener">GitHub ↗</a>
+    </nav>
+    <button class="themebtn" id="themebtn" type="button" aria-label="Toggle color theme">
+      <span class="theme-icon" id="themeicon" aria-hidden="true">◐</span>
+      <span class="theme-lbl" id="themelbl">Theme</span>
+    </button>
+  </header>
+
+  <section>
+    <div class="sec-head">
+      <h2>Privacy Policy</h2>
+      <p class="hint">Effective date: 2026-12-29 · startx402.com</p>
+    </div>
+    <p><strong>Short version:</strong> startx402.com is a static public data site. We do not use tracking cookies, advertising pixels, user accounts, or email forms, and we do not collect or sell personal information.</p>
+
+    <h3>1. Data we do not collect</h3>
+    <p>You can browse the dashboard, read the Builder Playbook, and fetch every JSON endpoint without signing in or providing any personal details. Theme preference and chart range selection stay strictly in your own browser.</p>
+
+    <h3>2. Infrastructure &amp; aggregated traffic metrics</h3>
+    <p>startx402.com is served via Firebase Hosting and Cloudflare DNS/CDN. Those infrastructure providers process standard HTTP request metadata (such as IP address, user agent, requested path, and timestamp) transiently to deliver pages, mitigate abuse, and provide aggregated, cookie-free traffic statistics (page views, referrers, and country-level counts).</p>
+
+    <h3>3. Public blockchain data</h3>
+    <p>All wallet addresses and transaction totals displayed on startx402.com are derived solely from public Base (eip155:8453) blockchain logs and public x402 Bazaar catalogue snapshots. No private wallet keys, private messages, or non-public personal data are stored or published.</p>
+
+    <h3>4. External links</h3>
+    <p>startx402.com links to external sites (such as GitHub, x402.org, Coinbase Developer Platform docs, StackBooks, StackBill, Dicta-Notes, and Imagcon). Each external site has its own privacy policy.</p>
+
+    <h3>5. Contact &amp; corrections</h3>
+    <p>Operated by Abe (StackBooks / StackBill / Dicta-Notes / Imagcon). Questions or removal/correction requests can be submitted via <a href="https://github.com/Explorer-64/startx402/issues" target="_blank" rel="noopener">github.com/Explorer-64/startx402/issues</a>.</p>
+  </section>
+
+  <footer>
+    <a href="/">Daily Monitor</a> · <a href="/start.html">Start Building</a> · <a href="/terms.html">Terms of Service</a> · <a href="/privacy.html">Privacy Policy</a> · Independent project — not affiliated with or endorsed by the x402 Foundation, the Linux Foundation, or Coinbase.
+  </footer>
+</div>
+<script>
+(function () {
+  function isDark() {
+    var cur = document.documentElement.getAttribute('data-theme');
+    return cur ? cur === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  }
+  function sync() {
+    var d = isDark();
+    document.getElementById('themeicon').textContent = d ? '☀' : '☾';
+    document.getElementById('themelbl').textContent = d ? 'Light' : 'Dark';
+  }
+  sync();
+  document.getElementById('themebtn').addEventListener('click', function () {
+    document.documentElement.setAttribute('data-theme', isDark() ? 'light' : 'dark');
+    sync();
+  });
+})();
+</script>
+</body>
+</html>

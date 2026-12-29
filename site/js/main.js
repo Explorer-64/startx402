@@ -150,6 +150,7 @@ function render() {
     `One high-volume wallet is excluded from every total because its logs defeat the chain queries; sampled directly it is 100% x402 and highly variable, so these totals are a floor. ` +
     `Base + USDC only; Solana-side listings are unmeasured. Rows marked * are estimated by block sampling. ` +
     `Independent project — not affiliated with or endorsed by the x402 Foundation, the Linux Foundation, or Coinbase. ` +
+    `<a href="/terms.html">Terms</a> · <a href="/privacy.html">Privacy</a> · ` +
     `Generated ${(DATA.generated || '').replace('T', ' ').replace('+00:00', ' UTC')}.`;
 }
 

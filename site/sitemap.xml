@@ -11,6 +11,16 @@
     <changefreq>weekly</changefreq>
   </url>
   <url>
+    <loc>https://startx402.com/terms.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
+    <loc>https://startx402.com/privacy.html</loc>
+    <lastmod>2026-12-28</lastmod>
+    <changefreq>monthly</changefreq>
+  </url>
+  <url>
     <loc>https://startx402.com/.well-known/blueprint.txt</loc>
     <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
