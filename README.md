@@ -45,7 +45,10 @@ node scripts/validate_palette.js
 
 Hit an undocumented x402 production trap, SDK quirk, or facilitator edge case? Open an issue or PR to add it to `site/start.html` so other builders don't hit the same landmine.
 
-## License
+## License & Disclaimers
 
+- **Independent project:** Maintained by Abe (operator of StackBooks, StackBill, Dicta-Notes, and Imagcon). **Not affiliated with or endorsed by** the x402 Foundation, the Linux Foundation, or Coinbase.
+- **Excluded ≠ fraudulent:** Automated on-chain attribution flags (`linked-funding`, `self-paid`, `infra`) discount unverified demand and never assert intent or wrongdoing. Run a listed wallet or spotted an error? Open a [GitHub issue](https://github.com/Explorer-64/startx402/issues) with tx/address context for a dated correction.
 - **Code & playbook (`site/*.html`, `site/*.css`, `site/js/*`, `scripts/*`):** MIT License — see [LICENSE](LICENSE).
 - **Published datasets (`site/*.json`, `site/llms.txt`):** [CC-BY 4.0](https://creativecommons.org/licenses/by/4.0/) with attribution to `startx402.com`.
+- **PWA icons & favicon:** Generated with [Imagcon](https://imagcon.app).

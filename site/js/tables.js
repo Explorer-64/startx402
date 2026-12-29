@@ -8,7 +8,7 @@ function smallMultiples(host, scans) {
 }
 
 /* ---------- tables ---------- */
-const FLAG_LABEL = { circular: 'seller-funded', self: 'self-paid', infra: 'infra', prober: 'prober' };
+const FLAG_LABEL = { circular: 'linked-funding', self: 'self-paid', infra: 'infra', prober: 'prober' };
 function indepFlag(r) {
   if (r.independent_share == null || r.independent_share >= 0.67 || !r.nonindep) return '';
   const top = Object.entries(r.nonindep).sort((a, b) => b[1] - a[1])[0];

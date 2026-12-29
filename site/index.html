@@ -49,10 +49,10 @@
       <span class="live-pill" id="livepill"><span class="pulse" aria-hidden="true"></span>Base USDC · Live On-Chain</span>
       <span class="hero-meta" id="sub">Loading on-chain metrics…</span>
     </div>
-    <h1>Agents are paying for APIs. Most of the volume isn't real yet — here's the part that is.</h1>
+    <h1>Agents are paying for APIs. Most of the volume isn't independent demand yet — here's what we can verify.</h1>
     <p class="hero-lead">
       Daily on-chain measurement of gasless EIP-3009 USDC settlements on Base. We separate
-      verified x402 calls from unrelated wallet inflow and flag seller-funded loops — so builders
+      verified x402 calls from unrelated wallet inflow and flag linked-funding loops — so builders
       can see real paying wallets and spot the categories where strong APIs haven't shown up yet.
     </p>
     <div class="hero-actions">
@@ -78,8 +78,8 @@
     </div>
     <div class="sig">
       <div class="sig-tag">02 · Weak Leaders = Open Field</div>
-      <div class="sig-title" id="sig-open-title">Top wallets are mostly seller-funded or probes</div>
-      <p>The #1 wallet's independent revenue is $0 (seller-funded payers) and #2 is a health probe. Read honestly, that doesn't say "no demand" — it says strong, polished APIs haven't claimed these niches yet.</p>
+      <div class="sig-title" id="sig-open-title">Top wallets are mostly excluded or probes</div>
+      <p>The #1 wallet shows $0 independent under our automated filter (linked-funding — excluded ≠ fraudulent) and #2 is a health probe. Read honestly, that means strong, polished APIs haven't claimed most niches yet.</p>
     </div>
     <div class="sig">
       <div class="sig-tag">03 · Three Numbers, Never Mixed</div>
@@ -125,7 +125,7 @@
     <div class="sec-head">
       <div>
         <div class="sec-title-row"><h2>Top earning wallets</h2><span class="money-badge badge-x402">Ranked by Verified x402</span></div>
-        <p class="hint">Latest scan, ranked by verified EIP-3009 x402 USDC. Read the <strong>Independent</strong> column alongside x402 — red rows with inline flags indicate seller-funded, self-paid, or infrastructure volume. ⟳ marks a wallet that paid itself.</p>
+        <p class="hint">Latest scan, ranked by verified EIP-3009 x402 USDC. Read the <strong>Independent</strong> column alongside x402 — red rows with inline flags indicate automated exclusions (linked-funding, self-paid, or infrastructure; excluded ≠ fraudulent). ⟳ marks a wallet that paid itself.</p>
       </div>
     </div>
     <div class="scroll"><table id="wallets"></table></div>
@@ -288,6 +288,21 @@
       <a href="https://dicta-notes.com" rel="noopener">Dicta-Notes</a>, and
       <a href="https://imagcon.app" rel="noopener">Imagcon</a>.
     </p>
+  </section>
+
+  <section class="opendata" id="disclaimers">
+    <div class="sec-head">
+      <div>
+        <h2>Scope, disclaimers &amp; corrections</h2>
+        <p class="hint">Plain answers to the four questions people ask before citing these numbers.</p>
+      </div>
+    </div>
+    <ul style="margin:0;padding-left:20px;font-size:13px;color:var(--text-secondary);line-height:1.6">
+      <li style="margin-bottom:7px"><strong style="color:var(--text-primary)">Independent monitor — no affiliation.</strong> startx402.com is an independent open-data project maintained by Abe (StackBooks / StackBill / Dicta-Notes / Imagcon). It is <strong>not affiliated with or endorsed by</strong> the x402 Foundation, the Linux Foundation, or Coinbase.</li>
+      <li style="margin-bottom:7px"><strong style="color:var(--text-primary)">Excluded ≠ fraudulent.</strong> Flags like <code>linked-funding</code> or <code>self-paid</code> reflect automated on-chain transfer heuristics only (for example, a payer that also received USDC from the seller wallet in-window). Refunds, prepaid relayers, partner settlements, and smoke tests produce the same trace as self-funding — flags discount unverified demand, never accuse a business of wrongdoing.</li>
+      <li style="margin-bottom:7px"><strong style="color:var(--text-primary)">Base USDC floor only.</strong> This monitor covers tracked Base (eip155:8453) USDC wallets only. Solana listings, unlisted wallets, one excluded high-volume web-search wallet, and failed paid attempts that never settle on-chain are outside these totals — treat every figure here as a conservative Base floor.</li>
+      <li><strong style="color:var(--text-primary)">Corrections &amp; seller inquiries.</strong> Run a listed wallet or spotted an attribution error? <a href="https://github.com/Explorer-64/startx402/issues" target="_blank" rel="noopener">Open a GitHub issue</a> with the wallet address and transaction context — we review evidence and publish dated corrections.</li>
+    </ul>
   </section>
 
   <footer id="foot"></footer>

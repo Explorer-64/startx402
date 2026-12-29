@@ -81,7 +81,7 @@ function render() {
     }
     const openTitle = document.getElementById('sig-open-title');
     if (openTitle && cw.share != null) {
-      openTitle.textContent = `Top wallet (${pct(cw.share)}) is seller-funded · #2 is a probe`;
+      openTitle.textContent = `Top wallet (${pct(cw.share)}) is excluded · #2 is a probe`;
     }
 
     document.getElementById('tiles').innerHTML = `
@@ -100,7 +100,7 @@ function render() {
         <div class="v">${payers7}</div>
         <div class="n">${payers30}</div>
       </div>
-      <div class="tile" title="Listed Bazaar payTo wallets with activity in this window. Note: the #1 wallet by raw x402 volume (${esc(cw.label || '')}) currently shows $0 independent revenue (seller-funded payers).">
+      <div class="tile" title="Listed Bazaar payTo wallets with activity in this window. Note: the #1 wallet by raw x402 volume (${esc(cw.label || '')}) currently shows $0 independent under our automated linked-funding filter (excluded ≠ fraudulent).">
         <div class="k">Active Sellers · ${c.window.days}d</div>
         <div class="v">${num(ct.active)}</div>
         <div class="n">${sellersSub}</div>
@@ -145,6 +145,7 @@ function render() {
     `EIP-3009 is used by more than x402, so the filtered figure is best read as relayed micropayments to listed wallets. ` +
     `One high-volume wallet is excluded from every total because its logs defeat the chain queries; sampled directly it is 100% x402 and highly variable, so these totals are a floor. ` +
     `Base + USDC only; Solana-side listings are unmeasured. Rows marked * are estimated by block sampling. ` +
+    `Independent project — not affiliated with or endorsed by the x402 Foundation, the Linux Foundation, or Coinbase. ` +
     `Generated ${(DATA.generated || '').replace('T', ' ').replace('+00:00', ' UTC')}.`;
 }
 
